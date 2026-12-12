@@ -17,6 +17,8 @@ const MODULAR_TRACKS = [
       ["01.1 Harvest-Now-Decrypt-Later & Mosca Inequality", "notebooks/01_pqc_cryptography/01_hndl_and_mosca_inequality.ipynb"],
       ["01.2 NIST FIPS 203/204/205 Key & Packet Budgets", "notebooks/01_pqc_cryptography/02_nist_fips_203_204_205_wire_budgets.ipynb"],
       ["01.3 Static AST Crypto Scanner & Migration Diffs", "notebooks/01_pqc_cryptography/03_ast_crypto_scanner_and_migration.ipynb"],
+      ["01.4 Toy LWE Lattice Math & Grover's Impact on AES", "notebooks/01_pqc_cryptography/04_lattice_intuition_lwe_and_grover_symmetric.ipynb"],
+      ["01.5 Multi-Service Enterprise Crypto-Agility Roadmap", "notebooks/01_pqc_cryptography/05_crypto_agility_hybrid_migration_blueprint.ipynb"],
     ],
   },
   {
@@ -28,6 +30,8 @@ const MODULAR_TRACKS = [
       ["02.1 Markowitz Risk-Return & Exact HiGHS MILP", "notebooks/02_financial_portfolio/01_markowitz_and_exact_milp_baseline.ipynb"],
       ["02.2 QUBO / Ising Mapping & Exact QAOA Statevector", "notebooks/02_financial_portfolio/02_qubo_ising_and_qaoa_statevector.ipynb"],
       ["02.3 CVaR Tail Aggregation & Honest Runtime Benchmarks", "notebooks/02_financial_portfolio/03_cvar_tail_aggregation_and_honest_benchmarks.ipynb"],
+      ["02.4 Ising Coupling Matrix (h_i, J_ij) & Diversification", "notebooks/02_financial_portfolio/04_ising_coupling_matrix_and_energy_landscape.ipynb"],
+      ["02.5 Hardware Noise, Shot Noise & Scaling to 100 Assets", "notebooks/02_financial_portfolio/05_noise_shots_and_scaling_to_larger_portfolios.ipynb"],
     ],
   },
   {
@@ -39,6 +43,8 @@ const MODULAR_TRACKS = [
       ["03.1 Logistics Hub Graph & Exact Optimal Route", "notebooks/03_logistics_routing/01_tsp_graph_and_exact_baseline.ipynb"],
       ["03.2 3x3 Binary Permutation Matrix QUBO Encoding", "notebooks/03_logistics_routing/02_9qubit_assignment_qubo_encoding.ipynb"],
       ["03.3 Penalty Phase Transition & Precision Limits", "notebooks/03_logistics_routing/03_penalty_phase_transition_and_precision.ipynb"],
+      ["03.4 Classical 2-Opt Local Search vs. (N-1)^2 Qubits", "notebooks/03_logistics_routing/04_classical_2opt_heuristics_vs_qubo_scaling.ipynb"],
+      ["03.5 Subspace-Preserving SWAP / XY Mixers", "notebooks/03_logistics_routing/05_constraint_preserving_mixers_and_slack_free_ideas.ipynb"],
     ],
   },
   {
@@ -50,6 +56,8 @@ const MODULAR_TRACKS = [
       ["04.1 First-Principles STO-3G Gaussian Integrals", "notebooks/04_molecular_chemistry/01_sto3g_ab_initio_integrals_from_scratch.ipynb"],
       ["04.2 Hartree-Fock Breakdown & UCCSD-VQE Recovery", "notebooks/04_molecular_chemistry/02_hartree_fock_failure_and_vqe_ansatz.ipynb"],
       ["04.3 Noisy Finite-Shot SQD Subspace Diagonalization", "notebooks/04_molecular_chemistry/03_noisy_sqd_subspace_diagonalization.ipynb"],
+      ["04.4 Pauli String Decomposition & Measurement Groups", "notebooks/04_molecular_chemistry/04_jordan_wigner_pauli_decomposition_and_measurement.ipynb"],
+      ["04.5 Von Neumann Entanglement Entropy Along Bond Break", "notebooks/04_molecular_chemistry/05_entanglement_entropy_and_scaling_active_spaces.ipynb"],
     ],
   },
 ];
@@ -368,6 +376,8 @@ const state = {
   manualThetaRad: 0.11,
   molNoisePct: 5,
   selectedAttackLock: "rsa-2048",
+  qubitDeg: 90,
+  groverExp: 4,
   quizIdx: 0,
   quizAnswered: {},
 };
@@ -441,9 +451,82 @@ function applyModeCopy() {
   el("lbl-mol-theta").textContent = LAB_COPY.molecular[state.mode].thetaLbl;
 
   renderVisualGuides();
+  renderQubitPrimer(false);
+  renderGroverPrimer();
   renderTracks();
   renderQuiz();
   if (state.data) renderActiveLab();
+}
+
+function renderQubitPrimer(runMeasurement = false) {
+  const isPlain = state.mode === "plain";
+  const rad = (state.qubitDeg * Math.PI) / 180;
+  const p0 = Math.cos(rad / 2) ** 2;
+  const p1 = Math.sin(rad / 2) ** 2;
+  el("out-qubit-angle").textContent = `${state.qubitDeg}° (${(p0 * 100).toFixed(0)}% |0⟩ / ${(p1 * 100).toFixed(0)}% |1⟩)`;
+
+  const vx = 85 + 62 * Math.sin(rad);
+  const vy = 85 - 62 * Math.cos(rad);
+  el("qubit-bloch-svg").innerHTML = `
+    <svg viewBox="0 0 170 170" role="img" aria-label="Single qubit Bloch cross-section showing state arrow">
+      <circle cx="85" cy="85" r="62" fill="#ffffff" stroke="#bdb6a7" stroke-width="1.5" />
+      <line x1="85" y1="18" x2="85" y2="152" stroke="#dbd6cb" stroke-dasharray="3 2" />
+      <line x1="18" y1="85" x2="152" y2="85" stroke="#dbd6cb" stroke-dasharray="3 2" />
+      <line x1="85" y1="85" x2="${vx.toFixed(1)}" y2="${vy.toFixed(1)}" stroke="#0f766e" stroke-width="3" stroke-linecap="round" />
+      <circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="5.5" fill="#0f766e" />
+      <text x="85" y="13" text-anchor="middle" font-size="11" font-family="JetBrains Mono" font-weight="700" fill="#141518">|0⟩</text>
+      <text x="85" y="165" text-anchor="middle" font-size="11" font-family="JetBrains Mono" font-weight="700" fill="#141518">|1⟩</text>
+      <text x="159" y="88" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#4a5058">|+⟩</text>
+    </svg>`;
+
+  el("qubit-prob-bars").innerHTML = `
+    <div class="wave-item">
+      <div class="slider-row"><span>${isPlain ? "Chance of Measuring 0" : "P(|0⟩) = cos²(θ/2)"}</span><strong class="mono">${(p0 * 100).toFixed(1)}%</strong></div>
+      <div class="wave-track"><div class="wave-fill" style="width:${(p0 * 100).toFixed(1)}%;background:#0f766e"></div></div>
+    </div>
+    <div class="wave-item">
+      <div class="slider-row"><span>${isPlain ? "Chance of Measuring 1" : "P(|1⟩) = sin²(θ/2)"}</span><strong class="mono">${(p1 * 100).toFixed(1)}%</strong></div>
+      <div class="wave-track"><div class="wave-fill" style="width:${(p1 * 100).toFixed(1)}%;background:#b45309"></div></div>
+    </div>`;
+
+  if (runMeasurement || !el("qubit-measure-out").textContent.trim()) {
+    let c0 = 0;
+    for (let i = 0; i < 100; i++) if (Math.random() < p0) c0++;
+    const c1 = 100 - c0;
+    el("qubit-measure-out").innerHTML = `<span class="mono"><strong>100 Measurements:</strong> ${c0} × |0⟩ &nbsp;·&nbsp; ${c1} × |1⟩</span>`;
+  }
+  el("guide-qubit-primer").textContent = isPlain
+    ? "How to read: A classical bit is stuck at North (0) or South (1). A qubit arrow can tilt anywhere in between — and when you press Measure, nature randomly collapses it to 0 or 1 matching those exact odds!"
+    : "Guide: Pure state |ψ⟩ = cos(θ/2)|0⟩ + sin(θ/2)|1⟩ on the X–Z Bloch meridian. Measurement samples Bernoulli(p = sin²(θ/2)) across 100 independent projective shots.";
+}
+
+function renderGroverPrimer() {
+  const isPlain = state.mode === "plain";
+  const nItems = 10 ** state.groverExp;
+  const classicalAvg = Math.round(nItems / 2);
+  const groverSteps = Math.max(1, Math.round((Math.PI / 4) * Math.sqrt(nItems)));
+  const speedup = Math.round(classicalAvg / groverSteps);
+
+  el("out-grover-n").textContent = `${nItems.toLocaleString()} items`;
+  el("grover-speedup-badge").textContent = `${speedup.toLocaleString()}x fewer checks`;
+
+  const wClass = 340;
+  const wGrov = Math.max(6, (Math.log10(groverSteps + 1) / Math.log10(classicalAvg + 1)) * 340);
+  el("grover-bars-viz").innerHTML = `
+    <svg viewBox="0 0 490 100" role="img" aria-label="Classical versus Grover search steps on log scale">
+      <text x="10" y="34" font-size="10.5" fill="#4a5058" font-weight="600">Classical (N/2)</text>
+      <rect x="122" y="21" width="${wClass}" height="18" rx="3" fill="#64748b" />
+      <text x="458" y="34" text-anchor="end" font-size="10" fill="#ffffff" font-family="JetBrains Mono" font-weight="700">${classicalAvg.toLocaleString()} checks</text>
+
+      <text x="10" y="70" font-size="10.5" fill="#0f766e" font-weight="600">Grover (√N)</text>
+      <rect x="122" y="57" width="${wGrov.toFixed(1)}" height="18" rx="3" fill="#0f766e" />
+      <text x="${(128 + wGrov).toFixed(1)}" y="70" font-size="10" fill="#0f766e" font-family="JetBrains Mono" font-weight="700">${groverSteps.toLocaleString()} checks</text>
+      <text x="122" y="92" font-size="9" fill="#666c75">Bar widths shown on logarithmic scale so both fit cleanly</text>
+    </svg>`;
+
+  el("guide-grover-primer").textContent = isPlain
+    ? `How to read: Searching ${nItems.toLocaleString()} unsorted records takes ~${classicalAvg.toLocaleString()} classical checks on average, vs. only ~${groverSteps.toLocaleString()} Grover steps (${speedup.toLocaleString()}x fewer!). That quadratic speedup is why AES-256 stays quantum-safe (halving 256 bits still leaves 128-bit security).`
+    : `Guide: Unstructured search oracle complexity O(N) vs. Grover O(π/4 · √N) = ${groverSteps.toLocaleString()} iterations (quadratic — not exponential — speedup; proven optimal by BBBV theorem).`;
 }
 
 function renderVisualGuides() {
@@ -1161,7 +1244,7 @@ function renderTracks() {
   el("tracks-grid").innerHTML = MODULAR_TRACKS.map(
     (tr) => `
     <article class="track-card">
-      <span class="eyebrow">DOMAIN ${tr.id} · 3 MODULAR NOTEBOOKS</span>
+      <span class="eyebrow">DOMAIN ${tr.id} · 5 MODULAR NOTEBOOKS</span>
       <h3>${escapeHtml(isPlain ? tr.plainTitle : tr.techTitle)}</h3>
       <ul class="nb-list">
         ${tr.notebooks
@@ -1426,7 +1509,32 @@ function wireEvents() {
     if (state.data && state.activeLab === "molecular") updateMolecular(false);
   });
 
-  // Viewport & Reset
+  // Viewport Camera Angles & Reset
+  document.querySelectorAll("[data-cam-angle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const a = btn.dataset.camAngle;
+      if (a === "iso") stage.resetCamera([6.5, 5.2, 7.6], [0, 0, 0]);
+      if (a === "top") stage.resetCamera([0.01, 11.0, 0.01], [0, 0, 0]);
+      if (a === "side") stage.resetCamera([0.0, 1.3, 9.8], [0, 0, 0]);
+    });
+  });
+
+  // Foundations Primer (Qubit & Grover)
+  el("qubit-angle-slider").addEventListener("input", (e) => {
+    state.qubitDeg = Number(e.target.value);
+    renderQubitPrimer(false);
+  });
+  el("btn-qubit-hadamard").addEventListener("click", () => {
+    state.qubitDeg = 90;
+    el("qubit-angle-slider").value = "90";
+    renderQubitPrimer(true);
+  });
+  el("btn-qubit-measure").addEventListener("click", () => renderQubitPrimer(true));
+  el("grover-exp-slider").addEventListener("input", (e) => {
+    state.groverExp = Number(e.target.value);
+    renderGroverPrimer();
+  });
+
   el("btn-toggle-orbit").addEventListener("click", (e) => {
     const next = !stage.autoOrbit;
     stage.setAutoOrbit(next);

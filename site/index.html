@@ -52,7 +52,7 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            12 Modular Notebooks
+            20 Modular Notebooks
           </a>
           <a
             class="btn btn-primary btn-small"
@@ -129,11 +129,14 @@
             <h3 class="viewport-heading" id="scene-heading">Interactive 3D Model</h3>
           </div>
           <div class="viewport-btns">
+            <button type="button" class="btn btn-ghost btn-small" data-cam-angle="iso">Isometric</button>
+            <button type="button" class="btn btn-ghost btn-small" data-cam-angle="top">Top-Down</button>
+            <button type="button" class="btn btn-ghost btn-small" data-cam-angle="side">Side View</button>
             <button type="button" class="btn btn-ghost btn-small" id="btn-toggle-orbit" aria-pressed="true">
               Auto-Orbit: On
             </button>
             <button type="button" class="btn btn-ghost btn-small" id="btn-reset-cam">
-              Reset View
+              Reset
             </button>
           </div>
         </div>
@@ -536,12 +539,61 @@
       </div>
     </section>
 
-    <!-- 12 Modular Learning Notebooks Grid -->
-    <section class="learning-section" aria-label="12 modular Jupyter learning notebooks and quiz">
+    <!-- Playable Quantum Foundations Primer (For Anyone New to Quantum!) -->
+    <section class="foundations-section" aria-label="Interactive quantum mechanics foundations sandbox">
       <div class="section-header">
         <div>
-          <span class="eyebrow">12 MODULAR EXECUTED NOTEBOOKS (3 PER DOMAIN)</span>
-          <h2 id="curriculum-heading">Step-by-Step Python Curriculum: Intuition &rarr; Algorithm &rarr; Honest Limits</h2>
+          <span class="eyebrow">NEW TO QUANTUM COMPUTING? PLAY HERE FIRST</span>
+          <h2 id="foundations-heading">Hands-On Quantum Foundations: Superposition, Measurement &amp; Grover Speedup</h2>
+        </div>
+      </div>
+
+      <div class="two-col-detail">
+        <article class="detail-card">
+          <div class="card-head">
+            <h3>Playable Qubit: Superposition &amp; Measurement Collapse</h3>
+            <div class="btn-inline">
+              <button type="button" class="btn btn-ghost btn-small" id="btn-qubit-hadamard">Hadamard (50/50)</button>
+              <button type="button" class="btn btn-primary btn-small" id="btn-qubit-measure">Measure 100 Shots</button>
+            </div>
+          </div>
+          <label class="slider-row" for="qubit-angle-slider">
+            <span class="slider-label" id="lbl-qubit-angle">Tilt the Qubit State (&theta; from |0&gt; to |1&gt;)</span>
+            <output class="mono" id="out-qubit-angle">90&deg; (50% |0&gt; / 50% |1&gt;)</output>
+          </label>
+          <input type="range" id="qubit-angle-slider" min="0" max="180" step="2" value="90" />
+          <div class="qubit-stage-row">
+            <div id="qubit-bloch-svg" class="svg-stage" style="max-width:190px"></div>
+            <div style="flex:1;min-width:180px">
+              <div id="qubit-prob-bars" class="wave-bars"></div>
+              <div id="qubit-measure-out" class="user-scorecard" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="chart-guide" id="guide-qubit-primer"></p>
+        </article>
+
+        <article class="detail-card">
+          <div class="card-head">
+            <h3>Interactive Grover Speedup: Classical vs. Quantum Search</h3>
+            <span class="badge mono" id="grover-speedup-badge">Speedup</span>
+          </div>
+          <label class="slider-row" for="grover-exp-slider">
+            <span class="slider-label" id="lbl-grover-n">Unsorted Database Size (N items)</span>
+            <output class="mono" id="out-grover-n">10,000 items</output>
+          </label>
+          <input type="range" id="grover-exp-slider" min="2" max="6" step="1" value="4" />
+          <div id="grover-bars-viz" class="svg-stage"></div>
+          <p class="chart-guide" id="guide-grover-primer"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 20 Modular Learning Notebooks Grid -->
+    <section class="learning-section" aria-label="20 modular Jupyter learning notebooks and quiz">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">20 MODULAR EXECUTED NOTEBOOKS (5 PER DOMAIN)</span>
+          <h2 id="curriculum-heading">Step-by-Step Python Curriculum: Intuition &rarr; Algorithm &rarr; Frontier Limits</h2>
         </div>
         <a
           class="btn btn-secondary btn-small"
@@ -576,7 +628,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>
-        <strong>Quantum Convergence Lab</strong> &mdash; Built by <strong>Pushkar Kumar</strong>. All benchmarks executed in pure Python (<code>src/qclab/</code>), tested by <code>pytest</code>, and mirrored across 12 modular Jupyter notebooks.
+        <strong>Quantum Convergence Lab</strong> &mdash; Built by <strong>Pushkar Kumar</strong>. All benchmarks executed in pure Python (<code>src/qclab/</code>), tested by <code>pytest</code>, and mirrored across 20 modular Jupyter notebooks.
       </p>
       <p class="mono">MIT License · Static GitHub Pages · Zero Tracking</p>
     </div>
