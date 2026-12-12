@@ -175,6 +175,103 @@ signing_algorithm = "ML-DSA-65"       # Dilithium lattice signature (FIPS 204)
 jwt_alg = "ML-DSA-65"
 digest = hashlib.sha384(b"session-payload").hexdigest()`;
 
+const SCENE_GUIDES = {
+  pqc: {
+    plain: [
+      ["Left ↔ Right", "Years your secret must stay private (X)"],
+      ["Front ↔ Back", "Years needed to upgrade systems (Y)"],
+      ["Height & Color", "Above the gray sheet = Safe (Teal). Below = Exposed Today (Red)!"],
+    ],
+    technical: [
+      ["X-Axis", "Data shelf-life X ∈ [1, 15] yrs"],
+      ["Z-Axis", "Migration time Y ∈ [1, 10] yrs"],
+      ["Surface Height", "Margin M = Z - (X + Y); translucent plane marks M = 0 fault boundary"],
+    ],
+  },
+  portfolio: {
+    plain: [
+      ["Left ↔ Right", "Risk / Volatility (further left = smoother, safer ride)"],
+      ["Front ↔ Back", "Expected Return (further back = higher yearly profit)"],
+      ["Height & Ring", "Taller sphere = Better risk-return balance; Amber ring = Quantum pick"],
+    ],
+    technical: [
+      ["X-Axis", "Annualized portfolio volatility σ"],
+      ["Z-Axis", "Annualized expected return μ"],
+      ["Height & Markers", "Inverted Markowitz objective (higher = lower energy); Emerald = Exact MILP, Ring = CVaR-QAOA"],
+    ],
+  },
+  routing: {
+    plain: [
+      ["Dark Octahedron", "Depot Pune (start & finish). Copper pillars = 3 delivery hubs."],
+      ["3D Roads", "Green arches = Valid tour visiting every hub once. Red = Broken rule!"],
+      ["Back Bars", "Each bar shows % valid routes as Penalty A grows (left to right)."],
+    ],
+    technical: [
+      ["Graph Nodes", "Depot 0 (Octahedron) + 3 Pune hubs mapped in Euclidean (x, y, z)"],
+      ["3D Edges", "Decoded 3x3 binary assignment x_{i,t} (Emerald = permutation, Crimson = violation)"],
+      ["Rear Histogram", "Sampled feasibility rate across penalty sweep A ∈ [0.5, 14.0]"],
+    ],
+  },
+  molecular: {
+    plain: [
+      ["Two Blue Spheres", "Two Hydrogen atoms + translucent electron clouds pulling apart."],
+      ["Blue Curve Below", "True exact quantum energy — notice the comfy valley at 0.74 Å!"],
+      ["Red Curve Below", "Simple classical guess (Hartree-Fock) drifting way off as atoms separate."],
+    ],
+    technical: [
+      ["3D Molecule", "H2 internuclear separation R (0.40–2.40 Å) with bonding/antibonding shells"],
+      ["Cobalt Ribbon", "Exact FCI / UCCSD-VQE / SQD ground-state potential energy surface (Ha)"],
+      ["Crimson Ribbon", "Restricted Hartree-Fock breakdown (+221.3 mHa error at R = 2.40 Å)"],
+    ],
+  },
+};
+
+const CHART_GUIDES = {
+  plain: {
+    pqcTimeline: "How to read: Orange bar = time to swap locks (Y). Teal bar = years data must stay secret (X). If the Teal bar crosses the red vertical Quantum Crack line (Z), attackers recording data today will crack it before it expires!",
+    pqcPacket: "How to read: The dashed box is one single internet TCP packet window (14,600 B). Both Old ECC (192 B) and Quantum-Safe Hybrid (7,597 B) fit inside without slowing connections down.",
+    pfFrontier: "How to read: Each gray dot is one valid 4-asset mix. Up = more profit, Left = less risk. The Green dot is the mathematically unbeatable mix, Amber ring is CVaR-QAOA, and the Blue diamond is YOUR hand-picked portfolio!",
+    pfCvar: "How to read: Each bar is a candidate portfolio sorted from best (left) to worst (right). Green bars are the top α% kept by CVaR; gray bars are noisy bad shots ignored during training.",
+    rtPhase: "How to read: Solid green line = how often routes follow all rules (Valid %). Dashed copper line = how often the solver finds the exact shortest loop. Notice how A=8.0 hits the peak before A=14.0 starts losing precision!",
+    molCurve: "How to read: Left-to-right stretches the two Hydrogen atoms apart. Lower energy = stronger chemical bond (dip at 0.74 Å). Watch the red dashed classical guess drift far above the true blue quantum curve past 1.40 Å!",
+  },
+  technical: {
+    pqcTimeline: "Guide: Stacked intervals [0, Y] (migration) and [Y, Y+X] (confidentiality) compared against CRQC horizon Z. Overlap past Z equals negative Mosca margin M < 0.",
+    pqcPacket: "Guide: Sum of public key + ciphertext/signature wire bytes plotted against standard RFC 6928 TCP initial congestion window (initcwnd = 10 MSS = 14,600 B).",
+    pfFrontier: "Guide: Feasible C(8,4)=70 cardinality-constrained portfolios in (σ, μ) plane. Exact MILP optimum (Emerald), CVaR-QAOA best feasible sample (Amber ring), live user evaluation via exported Σ (Blue diamond).",
+    pfCvar: "Guide: Top-24 feasible states sorted by Markowitz objective; vertical marker cuts at CVaR tail quantile α so only lowest-energy α-fraction drives parameter gradients.",
+    rtPhase: "Guide: Phase transition across A ∈ {0.5, 1.5, 3.0, 5.0, 8.0, 14.0}: feasibility saturates at A=8.0 while excessive A=14.0 widens energy span (432.1), degrading finite-precision optimal hit rate.",
+    molCurve: "Guide: Ab-initio STO-3G H2 dissociation energy E(R) in Hartree: Exact FCI (Cobalt) vs. single-determinant RHF (Crimson, max +221.3 mHa) vs. live manual UCCSD trial energy E(θ) (Emerald dot).",
+  },
+};
+
+const ATTACK_PROFILES = {
+  "rsa-2048": {
+    name: "RSA-2048 (Classic Factoring)",
+    classical: "UNBROKEN (~10^35 ops — billions of years on supercomputers)",
+    quantum: "CRACKED BY SHOR'S ALGORITHM (~10^10 logical gates — hours on a fault-tolerant CRQC)",
+    safe: false,
+  },
+  "ecdsa-p256": {
+    name: "ECDSA P-256 (Elliptic Curve)",
+    classical: "UNBROKEN (~2^128 ops — classical discrete log is hard)",
+    quantum: "CRACKED EVEN FASTER THAN RSA (requires fewer logical qubits than RSA-2048 via Shor's ECDLP)",
+    safe: false,
+  },
+  "ml-kem-768": {
+    name: "ML-KEM-768 (NIST FIPS 203 Lattice)",
+    classical: "UNBROKEN (Module-LWE shortest-vector problem — NIST Security Level 3)",
+    quantum: "QUANTUM-RESISTANT! Shor's periodicity attack does NOT work on noisy high-dimensional lattices.",
+    safe: true,
+  },
+  "ml-dsa-65": {
+    name: "ML-DSA-65 (NIST FIPS 204 Lattice Signature)",
+    classical: "UNBROKEN (Module-LWE / Module-SIS hardness — NIST Security Level 3)",
+    quantum: "QUANTUM-RESISTANT! Keeps software updates, JWTs, and TLS certificates authentic in the quantum era.",
+    safe: true,
+  },
+};
+
 const QUIZ_ITEMS = [
   {
     q: "1. Why does Post-Quantum Cryptography matter today if large quantum computers aren't built yet?",
@@ -269,6 +366,8 @@ const state = {
   userQuboMatrix: null, // Editable 3x3 matrix for Lab 03
   molBondIdx: 4,
   manualThetaRad: 0.11,
+  molNoisePct: 5,
+  selectedAttackLock: "rsa-2048",
   quizIdx: 0,
   quizAnswered: {},
 };
@@ -341,9 +440,114 @@ function applyModeCopy() {
   el("lbl-mol-bond").textContent = LAB_COPY.molecular[state.mode].bondLbl;
   el("lbl-mol-theta").textContent = LAB_COPY.molecular[state.mode].thetaLbl;
 
+  renderVisualGuides();
   renderTracks();
   renderQuiz();
   if (state.data) renderActiveLab();
+}
+
+function renderVisualGuides() {
+  const rows = SCENE_GUIDES[state.activeLab][state.mode];
+  el("scene-guide").innerHTML = `
+    <span class="eyebrow">HOW TO READ THIS 3D VISUAL</span>
+    <div class="visual-guide-grid">
+      ${rows.map(([k, v]) => `<div><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</div>`).join("")}
+    </div>`;
+
+  const cg = CHART_GUIDES[state.mode];
+  el("guide-pqc-timeline").textContent = cg.pqcTimeline;
+  el("guide-pqc-packet").textContent = cg.pqcPacket;
+  el("guide-pf-frontier").textContent = cg.pfFrontier;
+  el("guide-pf-cvar").textContent = cg.pfCvar;
+  el("guide-rt-phase").textContent = cg.rtPhase;
+  el("guide-mol-curve").textContent = cg.molCurve;
+}
+
+function renderAttackSim(lockId) {
+  state.selectedAttackLock = lockId;
+  const prof = ATTACK_PROFILES[lockId] || ATTACK_PROFILES["rsa-2048"];
+  el("pqc-attack-result").innerHTML = `
+    <div class="attack-pane safe">
+      <span class="eyebrow">CLASSICAL SUPERCOMPUTER</span>
+      <div><strong>${escapeHtml(prof.name)}</strong></div>
+      <p style="margin:0.25rem 0 0">${escapeHtml(prof.classical)}</p>
+    </div>
+    <div class="attack-pane ${prof.safe ? "safe" : "cracked"}">
+      <span class="eyebrow">QUANTUM ATTACK (SHOR'S ALGORITHM)</span>
+      <div><strong>${prof.safe ? "DEFENSE HELD (QUANTUM-SAFE)" : "LOCK BROKEN"}</strong></div>
+      <p style="margin:0.25rem 0 0">${escapeHtml(prof.quantum)}</p>
+    </div>`;
+}
+
+function decodeMatrixFor3D(mat) {
+  const rowSums = mat.map((r) => r.reduce((a, b) => a + b, 0));
+  const colSums = [0, 1, 2].map((c) => mat[0][c] + mat[1][c] + mat[2][c]);
+  const feasible = rowSums.every((s) => s === 1) && colSums.every((s) => s === 1);
+  if (feasible) {
+    const tour = [0, ...[0, 1, 2].map((slot) => mat.findIndex((r) => r[slot] === 1) + 1)];
+    const edges = tour.map((a, i) => [a, tour[(i + 1) % tour.length]]);
+    return { feasible: true, tour, edges };
+  }
+  const edges = [];
+  for (let slot = 0; slot < 3; slot++) {
+    const active = [0, 1, 2].filter((r) => mat[r][slot] === 1).map((r) => r + 1);
+    if (slot === 0) active.forEach((c) => edges.push([0, c]));
+    else {
+      const prev = [0, 1, 2].filter((r) => mat[r][slot - 1] === 1).map((r) => r + 1);
+      prev.forEach((p) => active.forEach((c) => edges.push([p, c])));
+    }
+  }
+  return { feasible: false, tour: [], edges };
+}
+
+function fireNoisyShots() {
+  if (!state.data) return;
+  const mol = state.data.labs.molecular;
+  const pt = mol.curve[state.molBondIdx] || mol.curve[4];
+  const noise = state.molNoisePct / 100;
+  const p01Ideal = Math.cos(state.manualThetaRad) ** 2;
+  const p10Ideal = Math.sin(state.manualThetaRad) ** 2;
+  const probs = [
+    noise * 0.25,
+    (1 - noise) * p01Ideal + noise * 0.25,
+    (1 - noise) * p10Ideal + noise * 0.25,
+    noise * 0.25,
+  ];
+  const totalP = probs.reduce((a, b) => a + b, 0);
+  const cdf = probs.reduce((acc, p) => [...acc, (acc.at(-1) || 0) + p / totalP], []);
+  const counts = [0, 0, 0, 0];
+  const shots = 2048;
+  for (let i = 0; i < shots; i++) {
+    const u = Math.random();
+    const idx = cdf.findIndex((c) => u <= c);
+    counts[idx >= 0 ? idx : 3]++;
+  }
+
+  const labels = [
+    ["|00⟩ Noise (0 e⁻)", "#b91c1c", false],
+    ["|01⟩ Valid Bond", "#1d4ed8", true],
+    ["|10⟩ Valid Anti", "#047857", true],
+    ["|11⟩ Noise (4 e⁻)", "#b91c1c", false],
+  ];
+  const validTotal = counts[1] + counts[2];
+  const sqdRecovered = counts[1] > 0 && counts[2] > 0;
+  el("mol-shot-viz").innerHTML =
+    labels
+      .map(([lbl, col], i) => {
+        const pct = (counts[i] / shots) * 100;
+        return `
+          <div class="shot-row">
+            <span class="mono">${escapeHtml(lbl)}</span>
+            <div class="wave-track"><div class="wave-fill" style="width:${pct.toFixed(1)}%;background:${col}"></div></div>
+            <span class="mono" style="text-align:right">${counts[i]} (${pct.toFixed(1)}%)</span>
+          </div>`;
+      })
+      .join("") +
+    `<p class="chart-guide" style="margin-top:0.5rem"><strong>SQD Filter Result:</strong> Discarded <strong>${counts[0] + counts[3]}</strong> noise-corrupted shots (wrong electron count), kept <strong>${validTotal}</strong> valid shots &rarr; ${
+      sqdRecovered
+        ? "both |01⟩ and |10⟩ recovered! Classical subspace diagonalization hits <strong>0.000 mHa</strong> exact FCI error."
+        : "only 1 valid state observed — try turning θ slightly above 0 or lowering noise so SQD samples both states!"
+    }</p>`;
 }
 
 /* -------------------------------------------------------------------------
@@ -440,6 +644,7 @@ function updatePqc() {
   stage.renderPqcScene(x, y, z);
   renderPqcTimelineSvg(x, y, z);
   renderPqcPacketSvg(tls);
+  renderAttackSim(state.selectedAttackLock);
 
   el("pqc-table-body").innerHTML = pqc.algorithms
     .map((a) => {
@@ -895,6 +1100,7 @@ function updateMolecular(syncThetaToOptimal = false) {
 
   stage.renderMolecularScene(mol, state.molBondIdx);
   renderMolecularExplorables(mol, pt, manualEnergy, manualErrMha);
+  fireNoisyShots();
 
   el("molecular-table-body").innerHTML = mol.curve
     .map(
@@ -1061,8 +1267,25 @@ function wireEvents() {
     el("pqc-code-input").value = PQC_FIXED_SNIPPET;
     runClientScanner();
   });
+  document.querySelectorAll("[data-attack-lock]").forEach((btn) => {
+    btn.addEventListener("click", () => renderAttackSim(btn.dataset.attackLock));
+  });
 
-  // Lab 02: Portfolio lambda, CVaR alpha, clickable asset builder & copy CLI
+  // Lab 02: Portfolio lambda, CVaR alpha, clickable asset builder, play presets & copy CLI
+  el("btn-pf-trap").addEventListener("click", () => {
+    state.userAssets = [0, 2, 4, 6]; // All-Equity high-volatility trap
+    if (state.data && state.activeLab === "portfolio") updatePortfolio();
+  });
+  el("btn-pf-best").addEventListener("click", () => {
+    if (!state.data) return;
+    const bestBits = state.data.labs.portfolio.sweeps[state.lambdaIdx].classical.best_bitstring;
+    state.userAssets = [...bestBits].map((ch, i) => (ch === "1" ? i : -1)).filter((i) => i >= 0);
+    if (state.activeLab === "portfolio") updatePortfolio();
+  });
+  el("btn-pf-clear").addEventListener("click", () => {
+    state.userAssets = [];
+    if (state.data && state.activeLab === "portfolio") updatePortfolio();
+  });
   document.querySelectorAll("[data-lambda-idx]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.lambdaIdx = Number(btn.dataset.lambdaIdx);
@@ -1113,8 +1336,30 @@ function wireEvents() {
     const [r, c] = btn.dataset.qcell.split(",").map(Number);
     state.userQuboMatrix[r][c] = state.userQuboMatrix[r][c] ? 0 : 1;
     if (state.data && state.activeLab === "routing") {
-      renderQuboSwitchboard(state.data.labs.routing, state.data.labs.routing.penalty_sweep[state.routingPenIdx]);
+      const rt = state.data.labs.routing;
+      const baseRow = rt.penalty_sweep[state.routingPenIdx];
+      renderQuboSwitchboard(rt, baseRow);
+      const dec = decodeMatrixFor3D(state.userQuboMatrix);
+      stage.renderRoutingScene(rt, { ...baseRow, ground_state_feasible: dec.feasible, ground_state_edges: dec.edges });
     }
+  });
+  el("btn-rt-cheat").addEventListener("click", () => {
+    state.userQuboMatrix = [
+      [0, 0, 0],
+      [0, 0, 0],
+      [0, 0, 0],
+    ];
+    if (state.data && state.activeLab === "routing") {
+      const rt = state.data.labs.routing;
+      const baseRow = rt.penalty_sweep[state.routingPenIdx];
+      renderQuboSwitchboard(rt, baseRow);
+      stage.renderRoutingScene(rt, { ...baseRow, ground_state_feasible: false, ground_state_edges: [] });
+    }
+  });
+  el("btn-rt-optimal").addEventListener("click", () => {
+    state.routingPenIdx = 4;
+    el("routing-pen-idx").value = "4";
+    if (state.data && state.activeLab === "routing") updateRouting(true);
   });
   el("btn-sync-qubo-matrix").addEventListener("click", () => {
     if (state.data && state.activeLab === "routing") updateRouting(true);
@@ -1150,6 +1395,21 @@ function wireEvents() {
     state.manualThetaRad = 0;
     el("mol-theta-slider").value = "0";
     if (state.data && state.activeLab === "molecular") updateMolecular(false);
+  });
+  document.querySelectorAll("[data-mol-jump]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.molBondIdx = Number(btn.dataset.molJump);
+      el("mol-bond-idx").value = String(state.molBondIdx);
+      if (state.data && state.activeLab === "molecular") updateMolecular(false);
+    });
+  });
+  el("mol-noise-slider").addEventListener("input", (e) => {
+    state.molNoisePct = Number(e.target.value);
+    el("out-mol-noise").textContent = `${state.molNoisePct}%`;
+    if (state.data && state.activeLab === "molecular") fireNoisyShots();
+  });
+  el("btn-fire-shots").addEventListener("click", () => {
+    if (state.data && state.activeLab === "molecular") fireNoisyShots();
   });
   el("mol-curve-svg").addEventListener("click", (e) => {
     const dot = e.target.closest("[data-svg-mol]");

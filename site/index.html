@@ -144,6 +144,7 @@
           <span id="scene-legend">Drag to orbit · Scroll to zoom · Right-drag to pan</span>
           <span class="mono" id="scene-telemetry">WebGL Ready</span>
         </div>
+        <div class="visual-guide" id="scene-guide" aria-label="How to read this 3D visual"></div>
       </div>
 
       <aside class="control-deck" aria-label="Live parameter controls and cause-and-effect explainer">
@@ -273,12 +274,28 @@
                 Watch how your upgrade years plus secret shelf-life overlap the quantum cracking deadline.
               </p>
               <div id="pqc-timeline-viz" class="svg-stage"></div>
+              <p class="chart-guide" id="guide-pqc-timeline"></p>
               <div class="mini-divider"></div>
               <div class="card-head">
                 <h3 id="pqc-packet-heading">Does Quantum-Safe TLS Break Internet Packets?</h3>
                 <span class="badge mono" id="pqc-tls-badge">Fits 14.6 KB</span>
               </div>
               <div id="pqc-packet-viz" class="svg-stage"></div>
+              <p class="chart-guide" id="guide-pqc-packet"></p>
+
+              <div class="playable-box">
+                <div class="card-head">
+                  <h3>Playable Lab: Test a Quantum Attacker Against Different Locks</h3>
+                  <span class="badge mono">Shor vs. Lattice</span>
+                </div>
+                <div class="preset-row" role="group" aria-label="Choose lock to attack">
+                  <button type="button" class="preset-btn" data-attack-lock="rsa-2048">Attack RSA-2048</button>
+                  <button type="button" class="preset-btn" data-attack-lock="ecdsa-p256">Attack ECDSA P-256</button>
+                  <button type="button" class="preset-btn" data-attack-lock="ml-kem-768">Attack ML-KEM-768</button>
+                  <button type="button" class="preset-btn" data-attack-lock="ml-dsa-65">Attack ML-DSA-65</button>
+                </div>
+                <div id="pqc-attack-result" class="attack-grid" aria-live="polite"></div>
+              </div>
             </article>
 
             <article class="detail-card">
@@ -338,6 +355,11 @@
               <p class="card-lead" id="pf-builder-lead">
                 Click assets below to build your own portfolio. Watch your risk, return, and rule-violation score update live against the exact classical optimum and CVaR-QAOA!
               </p>
+              <div class="preset-row">
+                <button type="button" class="preset-btn" id="btn-pf-trap">Try All-Tech Trap (High Risk!)</button>
+                <button type="button" class="preset-btn" id="btn-pf-best">Load Exact Best Mix</button>
+                <button type="button" class="preset-btn" id="btn-pf-clear">Clear Picks</button>
+              </div>
               <div id="pf-asset-toggles" class="asset-toggle-grid"></div>
               <div id="pf-user-scorecard" class="user-scorecard" aria-live="polite"></div>
             </article>
@@ -348,12 +370,14 @@
                 <span class="badge mono">Interactive Frontier</span>
               </div>
               <div id="pf-frontier-svg" class="svg-stage"></div>
+              <p class="chart-guide" id="guide-pf-frontier"></p>
               <div class="mini-divider"></div>
               <div class="card-head">
                 <h3 id="pf-cvar-heading">How CVaR Tail Filtering Works</h3>
                 <span class="badge mono" id="pf-cvar-badge">Top 25% Tail</span>
               </div>
               <div id="pf-cvar-svg" class="svg-stage"></div>
+              <p class="chart-guide" id="guide-pf-cvar"></p>
             </article>
           </div>
 
@@ -391,8 +415,12 @@
                 <button type="button" class="btn btn-ghost btn-small" id="btn-sync-qubo-matrix">Reset to Solver State</button>
               </div>
               <p class="card-lead" id="rt-matrix-lead">
-                Every hub needs exactly ONE <code>1</code> in its row, and every stop needs exactly ONE <code>1</code> in its column. Click switches below to see why low penalties let the solver cheat!
+                Every hub needs exactly ONE <code>1</code> in its row, and every stop needs exactly ONE <code>1</code> in its column. Click switches below to watch the 3D roads change live!
               </p>
+              <div class="preset-row">
+                <button type="button" class="preset-btn" id="btn-rt-cheat">Try Cheating (All Zeros)</button>
+                <button type="button" class="preset-btn" id="btn-rt-optimal">Load Exact Optimal Loop</button>
+              </div>
               <div id="rt-matrix-board" class="qubo-board"></div>
               <div id="rt-matrix-status" class="user-scorecard" aria-live="polite"></div>
             </article>
@@ -406,6 +434,7 @@
                 Click any point on the curve (or drag Penalty A above) to inspect how validity jumps while high penalties squeeze precision.
               </p>
               <div id="rt-phase-svg" class="svg-stage"></div>
+              <p class="chart-guide" id="guide-rt-phase"></p>
             </article>
           </div>
 
@@ -447,6 +476,12 @@
                 Click anywhere on the curve to pull the 3D hydrogen atoms apart and watch the simple classical guess (red) separate from exact quantum physics (blue).
               </p>
               <div id="mol-curve-svg" class="svg-stage"></div>
+              <p class="chart-guide" id="guide-mol-curve"></p>
+              <div class="preset-row" style="margin-top:0.65rem">
+                <button type="button" class="preset-btn" data-mol-jump="4">0.74 &Aring; (Happy Bond)</button>
+                <button type="button" class="preset-btn" data-mol-jump="9">1.60 &Aring; (Stretching)</button>
+                <button type="button" class="preset-btn" data-mol-jump="13">2.40 &Aring; (Entangled Break!)</button>
+              </div>
             </article>
 
             <article class="detail-card">
@@ -459,6 +494,19 @@
               </p>
               <div id="mol-wave-bars" class="wave-bars"></div>
               <div id="mol-manual-score" class="user-scorecard" aria-live="polite"></div>
+
+              <div class="playable-box">
+                <div class="card-head">
+                  <h3>Playable Lab: Fire 2,048 Noisy QPU Shots (SQD Noise Filter)</h3>
+                  <button type="button" class="btn btn-primary btn-small" id="btn-fire-shots">Fire 2,048 Shots</button>
+                </div>
+                <label class="slider-row" for="mol-noise-slider">
+                  <span class="slider-label">Simulated Quantum Hardware Noise</span>
+                  <output class="mono" id="out-mol-noise">5%</output>
+                </label>
+                <input type="range" id="mol-noise-slider" min="0" max="25" step="1" value="5" />
+                <div id="mol-shot-viz" class="shot-bars" aria-live="polite"></div>
+              </div>
             </article>
           </div>
 

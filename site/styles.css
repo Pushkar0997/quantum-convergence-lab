@@ -465,8 +465,10 @@ code,
 
 .canvas-wrap {
   position: relative;
+  flex: 1 1 auto;
   width: 100%;
-  height: clamp(320px, 46vh, 470px);
+  min-height: 360px;
+  height: clamp(360px, 48vh, 520px);
   background: var(--bg-stage);
 }
 
@@ -500,6 +502,80 @@ code,
   background: var(--bg-recessed);
   font-size: 0.77rem;
   color: var(--ink-secondary);
+}
+
+/* Plain-English Visual Reading Guides & Playable Mini-Lab Panels */
+.visual-guide {
+  padding: 0.75rem 1.05rem;
+  border-top: 1px solid var(--border-hairline);
+  background: #fdfcf9;
+  font-size: 0.81rem;
+  color: var(--ink-secondary);
+}
+
+.visual-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.chart-guide {
+  margin: 0.5rem 0 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--border-strong);
+  background: var(--bg-recessed);
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.playable-box {
+  margin-top: 0.85rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-paper);
+}
+
+.attack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+}
+
+.attack-pane {
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  font-size: 0.81rem;
+}
+
+.attack-pane.cracked {
+  border-color: var(--status-danger);
+  background: #fef2f2;
+}
+
+.attack-pane.safe {
+  border-color: var(--status-ok);
+  background: #eefaf4;
+}
+
+.shot-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+}
+
+.shot-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 78px;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
 }
 
 /* Control Deck & Cause Narrator */
@@ -1211,8 +1287,14 @@ input[type="range"] {
 @media (max-width: 640px) {
   .quiz-options,
   .segmented,
-  .asset-toggle-grid {
+  .asset-toggle-grid,
+  .visual-guide-grid,
+  .attack-grid {
     grid-template-columns: 1fr;
+  }
+
+  .shot-row {
+    grid-template-columns: 95px 1fr 64px;
   }
 
   .qubo-board {
