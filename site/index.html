@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Convergence Lab — Interactive 3D Benchmarks &amp; Learning Studio</title>
+  <meta
+    name="description"
+    content="Reproducible classical-vs-quantum benchmarks, executed Jupyter learning notebooks, and interactive 3D visualizations across PQC, Financial Portfolio CVaR, Logistics Routing QUBO, and Molecular Chemistry."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-lab="pqc">
+  <a class="skip-link" href="#main-workbench">Skip to interactive workbench</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <span class="brand-kicker">OPEN RESEARCH &amp; BENCHMARK STUDIO</span>
+        <h1 class="brand-title">Quantum Convergence Lab</h1>
+        <p class="brand-subtitle">
+          Honest classical-vs-quantum benchmarks backed by real Python runs, executed Jupyter notebooks, and interactive 3D models.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a
+          class="btn btn-secondary"
+          href="https://github.com/Pushkar0997/quantum-convergence-lab/tree/main/notebooks"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          4 Jupyter Notebooks
+        </a>
+        <a
+          class="btn btn-primary"
+          href="https://github.com/Pushkar0997/quantum-convergence-lab"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub Repository
+        </a>
+      </div>
+    </div>
+    <div class="provenance-bar">
+      <div class="container provenance-inner">
+        <span class="prov-item"><strong>Source:</strong> <code>site/data/benchmarks.json</code></span>
+        <span class="prov-item" id="prov-runtime">Loading verified Python trace...</span>
+        <span class="prov-item" id="prov-seed">Seed: 42</span>
+        <span class="prov-item"><strong>Author:</strong> Pushkar Kumar (MIT License)</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-workbench" class="container main-shell">
+    <!-- Error & Loading States -->
+    <div id="state-loading" class="status-banner status-loading" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Loading verified Python benchmark traces from <code>data/benchmarks.json</code>...</span>
+    </div>
+    <div id="state-error" class="status-banner status-error" role="alert" hidden>
+      <span id="error-text">Unable to load benchmark data.</span>
+      <button type="button" class="btn btn-small" id="btn-retry">Retry Load</button>
+    </div>
+
+    <!-- Accessible Single-Row Scrollable Tablist -->
+    <nav class="lab-nav-wrap" aria-label="Quantum domain laboratories">
+      <div class="lab-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Interactive Quantum Labs">
+        <button type="button" role="tab" id="tab-pqc" data-lab-target="pqc" aria-selected="true" focusgroupstart>
+          <span class="tab-num">01</span>
+          <span class="tab-label">PQC &amp; Mosca Risk</span>
+        </button>
+        <button type="button" role="tab" id="tab-portfolio" data-lab-target="portfolio" aria-selected="false">
+          <span class="tab-num">02</span>
+          <span class="tab-label">Portfolio &amp; CVaR</span>
+        </button>
+        <button type="button" role="tab" id="tab-routing" data-lab-target="routing" aria-selected="false">
+          <span class="tab-num">03</span>
+          <span class="tab-label">Routing QUBO</span>
+        </button>
+        <button type="button" role="tab" id="tab-molecular" data-lab-target="molecular" aria-selected="false">
+          <span class="tab-num">04</span>
+          <span class="tab-label">Molecular H2 SQD</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Asymmetric 2-Column 3D Instrument Stage -->
+    <section class="instrument-stage" aria-label="Interactive 3D scientific viewport and controls">
+      <div class="viewport-card">
+        <div class="viewport-toolbar">
+          <div>
+            <span class="eyebrow" id="scene-eyebrow">3D MOSCA DANGER SURFACE</span>
+            <h2 class="viewport-heading" id="scene-heading">Harvest-Now-Decrypt-Later Risk Terrain</h2>
+          </div>
+          <div class="viewport-btns">
+            <button type="button" class="btn btn-ghost btn-small" id="btn-toggle-orbit" aria-pressed="true">
+              Auto-Orbit: On
+            </button>
+            <button type="button" class="btn btn-ghost btn-small" id="btn-reset-cam">
+              Reset View
+            </button>
+          </div>
+        </div>
+        <div class="canvas-wrap" id="three-container" aria-label="Interactive 3D visualization canvas">
+          <div class="webgl-fallback" id="webgl-fallback" hidden></div>
+        </div>
+        <div class="viewport-footer">
+          <span id="scene-legend">Drag to orbit · Scroll to zoom · Right-drag to pan</span>
+          <span class="mono" id="scene-telemetry">WebGL Ready</span>
+        </div>
+      </div>
+
+      <aside class="control-deck" aria-label="Live parameter controls and verified summary">
+        <div class="deck-header">
+          <span class="eyebrow">LIVE CONTROLS &amp; VERIFIED BENCHMARK</span>
+          <button type="button" class="btn btn-ghost btn-small" id="btn-reset-lab">Reset Controls</button>
+        </div>
+
+        <!-- Lab-Specific Control Mounts -->
+        <div id="controls-pqc" class="control-group">
+          <label class="slider-row" for="mosca-x">
+            <span class="slider-label">Data Shelf-Life <code>X</code></span>
+            <output class="mono" id="out-mosca-x">7 yrs</output>
+          </label>
+          <input type="range" id="mosca-x" min="1" max="15" step="1" value="7" />
+
+          <label class="slider-row" for="mosca-y">
+            <span class="slider-label">Migration Time <code>Y</code></span>
+            <output class="mono" id="out-mosca-y">4 yrs</output>
+          </label>
+          <input type="range" id="mosca-y" min="1" max="10" step="1" value="4" />
+
+          <label class="slider-row" for="mosca-z">
+            <span class="slider-label">CRQC Arrival Horizon <code>Z</code></span>
+            <output class="mono" id="out-mosca-z">10 yrs</output>
+          </label>
+          <input type="range" id="mosca-z" min="5" max="20" step="1" value="10" />
+        </div>
+
+        <div id="controls-portfolio" class="control-group" hidden>
+          <span class="slider-label">Risk Aversion Parameter <code>&lambda;</code> (8-Asset Budget B=4)</span>
+          <div class="segmented" role="group" aria-label="Select risk aversion lambda">
+            <button type="button" class="seg-btn" data-lambda-idx="0">&lambda; = 0.5 (Growth)</button>
+            <button type="button" class="seg-btn active" data-lambda-idx="1">&lambda; = 1.5 (Balanced)</button>
+            <button type="button" class="seg-btn" data-lambda-idx="2">&lambda; = 3.0 (Defensive)</button>
+          </div>
+          <div class="sub-actions">
+            <button type="button" class="btn btn-secondary btn-small" id="btn-copy-portfolio-py">
+              Copy Reproducible Python Script
+            </button>
+            <span class="copy-toast mono" id="copy-toast" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div id="controls-routing" class="control-group" hidden>
+          <label class="slider-row" for="routing-pen-idx">
+            <span class="slider-label">QUBO Constraint Penalty <code>A</code></span>
+            <output class="mono" id="out-routing-pen">A = 8.0</output>
+          </label>
+          <input type="range" id="routing-pen-idx" min="0" max="5" step="1" value="4" />
+          <p class="helper-note">
+            Drag down to <code>A = 0.5</code> to watch constraints break into infeasible ghost edges; move to <code>A = 8.0</code> to recover the exact optimal tour.
+          </p>
+        </div>
+
+        <div id="controls-molecular" class="control-group" hidden>
+          <label class="slider-row" for="mol-bond-idx">
+            <span class="slider-label">H&ndash;H Bond Distance <code>R</code></span>
+            <output class="mono" id="out-mol-bond">0.74 &Aring;</output>
+          </label>
+          <input type="range" id="mol-bond-idx" min="0" max="13" step="1" value="4" />
+          <p class="helper-note">
+            Stretch toward <code>2.40 &Aring;</code> to see Restricted Hartree-Fock diverge by <code>&gt;220 mHa</code> while VQE &amp; SQD stay within <code>1.6 mHa</code> chemical accuracy.
+          </p>
+        </div>
+
+        <!-- 4 Real KPI Metrics -->
+        <div class="kpi-grid" id="kpi-grid" aria-live="polite"></div>
+
+        <!-- Honest Scientific Verdict Box -->
+        <div class="verdict-box">
+          <span class="verdict-tag">HONEST BENCHMARK VERDICT</span>
+          <p id="verdict-text">Loading verified verdict...</p>
+        </div>
+
+        <!-- Notebook Direct Link -->
+        <a id="active-notebook-link" class="notebook-pill" href="#" target="_blank" rel="noopener noreferrer">
+          <span>Open Corresponding Jupyter Notebook</span>
+          <span class="mono" aria-hidden="true">&rarr;</span>
+        </a>
+      </aside>
+    </section>
+
+    <!-- Tab Panels (Domain-Specific Interactive Analysis & Tables) -->
+    <section class="panels-shell">
+      <!-- PANEL 1: PQC -->
+      <div role="tabpanel" id="panel-pqc" aria-labelledby="tab-pqc">
+        <div class="panel-inner two-col-detail">
+          <article class="detail-card">
+            <div class="card-head">
+              <h3>Interactive Static PQC Code Scanner</h3>
+              <button type="button" class="btn btn-ghost btn-small" id="btn-load-sample">Load Sample</button>
+            </div>
+            <p class="card-lead">
+              Paste Python, TypeScript, or config lines below. Detects classical RSA/ECC/legacy hash patterns and maps fixes to NIST FIPS 203/204/205 locally in your browser.
+            </p>
+            <label class="sr-only" for="pqc-code-input">Source code snippet to audit</label>
+            <textarea id="pqc-code-input" class="code-input mono" rows="7" spellcheck="false"></textarea>
+            <div class="scanner-actions">
+              <button type="button" class="btn btn-primary btn-small" id="btn-scan-code">Audit Snippet</button>
+              <button type="button" class="btn btn-ghost btn-small" id="btn-clear-code">Clear</button>
+            </div>
+            <div id="pqc-scan-results" class="scan-results" aria-live="polite"></div>
+          </article>
+
+          <article class="detail-card">
+            <div class="card-head">
+              <h3>NIST FIPS 203 / 204 / 205 Wire Overhead</h3>
+              <span class="badge mono" id="pqc-tls-badge">TLS Hybrid Check</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Algorithm</th>
+                    <th>Standard</th>
+                    <th class="num">PK (B)</th>
+                    <th class="num">CT/Sig (B)</th>
+                    <th class="num">vs ECC</th>
+                    <th>Tier</th>
+                  </tr>
+                </thead>
+                <tbody id="pqc-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- PANEL 2: PORTFOLIO -->
+      <div role="tabpanel" id="panel-portfolio" aria-labelledby="tab-portfolio" hidden="until-found">
+        <div class="panel-inner two-col-detail">
+          <article class="detail-card">
+            <div class="card-head">
+              <h3>Classical MILP vs. QAOA / CVaR-VQE Comparison</h3>
+              <span class="badge mono">N = 8 Assets · B = 4</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Solver</th>
+                    <th class="num">Objective</th>
+                    <th class="num">Approx</th>
+                    <th class="num">Feas %</th>
+                    <th class="num">Sharpe</th>
+                    <th class="num">Time (ms)</th>
+                  </tr>
+                </thead>
+                <tbody id="portfolio-compare-body"></tbody>
+              </table>
+            </div>
+            <div class="selected-assets-block">
+              <span class="eyebrow">EXACT OPTIMAL PORTFOLIO ASSETS</span>
+              <div id="portfolio-asset-pills" class="pill-row"></div>
+            </div>
+          </article>
+
+          <article class="detail-card">
+            <div class="card-head">
+              <h3>Top Feasible Frontier Portfolios</h3>
+              <span class="badge mono">Sorted by Objective</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bitstring</th>
+                    <th>Assets</th>
+                    <th class="num">Return</th>
+                    <th class="num">Vol</th>
+                    <th class="num">Sharpe</th>
+                  </tr>
+                </thead>
+                <tbody id="portfolio-frontier-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- PANEL 3: ROUTING -->
+      <div role="tabpanel" id="panel-routing" aria-labelledby="tab-routing" hidden="until-found">
+        <div class="panel-inner">
+          <article class="detail-card">
+            <div class="card-head">
+              <h3>9-Qubit TSP QUBO Penalty Sweep (4 Pune Logistics Hubs)</h3>
+              <span class="badge mono" id="routing-exact-badge">Exact Baseline</span>
+            </div>
+            <p class="card-lead">
+              Click any penalty row (or drag the Penalty slider above) to inspect how constraint weight <code>A</code> controls feasibility vs. spectral compression.
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="num">Penalty A</th>
+                    <th>GS Feasible?</th>
+                    <th class="num">Tour Length</th>
+                    <th class="num">Gap %</th>
+                    <th class="num">Sampled Feas %</th>
+                    <th class="num">Exact Hit %</th>
+                    <th class="num">Energy Span</th>
+                  </tr>
+                </thead>
+                <tbody id="routing-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- PANEL 4: MOLECULAR -->
+      <div role="tabpanel" id="panel-molecular" aria-labelledby="tab-molecular" hidden="until-found">
+        <div class="panel-inner">
+          <article class="detail-card">
+            <div class="card-head">
+              <h3>Ab-Initio STO-3G H2 Dissociation Curve (1.6 mHa Chemical Accuracy)</h3>
+              <span class="badge mono">Exact FCI vs. HF, VQE &amp; SQD</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="num">R (&Aring;)</th>
+                    <th class="num">FCI (Ha)</th>
+                    <th class="num">HF (Ha)</th>
+                    <th class="num">HF Err (mHa)</th>
+                    <th class="num">VQE Err (mHa)</th>
+                    <th class="num">SQD Err (mHa)</th>
+                    <th class="num">Ansatz &theta;</th>
+                  </tr>
+                </thead>
+                <tbody id="molecular-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Curriculum & Self-Check Quiz -->
+    <section class="learning-section" aria-label="Guided learning notebooks and concept checkpoint">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">GUIDED LEARNING CURRICULUM</span>
+          <h2>Learn by Running Real Code &amp; Testing Hypotheses</h2>
+        </div>
+        <a
+          class="btn btn-secondary btn-small"
+          href="https://github.com/Pushkar0997/quantum-convergence-lab/blob/main/notebooks/README.md"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Full Curriculum Index
+        </a>
+      </div>
+
+      <div class="curriculum-grid">
+        <a class="curriculum-item" href="https://github.com/Pushkar0997/quantum-convergence-lab/blob/main/notebooks/01_pqc_cryptography/01_pqc_mosca_and_cbom.ipynb" target="_blank" rel="noopener noreferrer">
+          <span class="mono curr-id">NOTEBOOK 01 · 20 MIN</span>
+          <h3>PQC, Mosca &amp; Static CBOM</h3>
+          <p>Compute HNDL urgency, inspect NIST FIPS 203/204/205 wire sizes, and run the AST crypto scanner.</p>
+        </a>
+        <a class="curriculum-item" href="https://github.com/Pushkar0997/quantum-convergence-lab/blob/main/notebooks/02_financial_portfolio/02_portfolio_milp_vs_cvar_qaoa.ipynb" target="_blank" rel="noopener noreferrer">
+          <span class="mono curr-id">NOTEBOOK 02 · 25 MIN</span>
+          <h3>Portfolio MILP vs. CVaR-QAOA</h3>
+          <p>Formulate Markowitz QUBOs, compare exact HiGHS MILP baselines against statevector CVaR-QAOA.</p>
+        </a>
+        <a class="curriculum-item" href="https://github.com/Pushkar0997/quantum-convergence-lab/blob/main/notebooks/03_logistics_routing/03_routing_tsp_qubo_penalties.ipynb" target="_blank" rel="noopener noreferrer">
+          <span class="mono curr-id">NOTEBOOK 03 · 20 MIN</span>
+          <h3>Routing TSP &amp; QUBO Penalties</h3>
+          <p>Measure how under-weighted penalties break feasibility and over-weighted penalties compress precision.</p>
+        </a>
+        <a class="curriculum-item" href="https://github.com/Pushkar0997/quantum-convergence-lab/blob/main/notebooks/04_molecular_chemistry/04_molecular_fci_vs_vqe_sqd.ipynb" target="_blank" rel="noopener noreferrer">
+          <span class="mono curr-id">NOTEBOOK 04 · 25 MIN</span>
+          <h3>Ab-Initio H2: FCI, VQE &amp; SQD</h3>
+          <p>Compute STO-3G Gaussian integrals from scratch and recover bond-breaking correlation within 1.6 mHa.</p>
+        </a>
+      </div>
+
+      <div class="quiz-card">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">CONCEPT RETRIEVAL CHECKPOINT</span>
+            <h3 id="quiz-question">Loading question...</h3>
+          </div>
+          <span class="badge mono" id="quiz-progress">Question 1 / 4</span>
+        </div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <div class="quiz-nav">
+          <button type="button" class="btn btn-secondary btn-small" id="btn-quiz-prev">Previous</button>
+          <button type="button" class="btn btn-primary btn-small" id="btn-quiz-next">Next Question</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Quantum Convergence Lab</strong> &mdash; Built by <strong>Pushkar Kumar</strong>. Every metric on this page is generated by deterministic Python benchmarks (<code>src/qclab/</code>) verified by <code>pytest</code>.
+      </p>
+      <p class="mono">MIT License · Static GitHub Pages · Zero Tracking</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
