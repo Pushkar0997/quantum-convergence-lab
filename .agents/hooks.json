@@ -1,0 +1,27 @@
+{
+  "project-post-edit-lint": {
+    "enabled": true,
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:\\Users\\Dell\\.gemini\\config\\hooks\\templates\\post_edit_lint.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "project-stop-verify-gate": {
+    "enabled": true,
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python \"C:\\Users\\Dell\\.gemini\\config\\hooks\\templates\\stop_verify_gate.py\"",
+        "timeout": 20
+      }
+    ]
+  }
+}
