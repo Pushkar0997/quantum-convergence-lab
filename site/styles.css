@@ -349,6 +349,8 @@ code,
 .control-deck,
 .detail-card,
 .quiz-card {
+  min-width: 0;
+  max-width: 100%;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
@@ -599,16 +601,19 @@ input[type="range"] {
 /* Tab Panels (Wrapper pattern so hidden="until-found" leaves zero empty gaps) */
 .panels-shell {
   margin-bottom: 2rem;
+  min-width: 0;
 }
 
 .panel-inner {
   display: block;
+  min-width: 0;
 }
 
 .two-col-detail {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
+  min-width: 0;
 }
 
 .detail-card {
@@ -676,6 +681,7 @@ input[type="range"] {
   border: 1px solid var(--border-hairline);
   background: var(--bg-paper);
   font-size: 0.82rem;
+  overflow-wrap: anywhere;
 }
 
 .finding-row.sev-critical {

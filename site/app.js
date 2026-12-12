@@ -449,7 +449,7 @@ function wireEvents() {
   ["x", "y", "z"].forEach((axis) => {
     el(`mosca-${axis}`).addEventListener("input", (e) => {
       state.mosca[axis] = Number(e.target.value);
-      if (state.data) updatePqc();
+      if (state.data && state.activeLab === "pqc") updatePqc();
     });
   });
   el("btn-scan-code").addEventListener("click", runClientScanner);
@@ -488,27 +488,27 @@ function wireEvents() {
   // Routing Slider & Table Row Click
   el("routing-pen-idx").addEventListener("input", (e) => {
     state.routingPenIdx = Number(e.target.value);
-    if (state.data) updateRouting();
+    if (state.data && state.activeLab === "routing") updateRouting();
   });
   el("routing-table-body").addEventListener("click", (e) => {
     const tr = e.target.closest("tr[data-pen-idx]");
     if (!tr) return;
     state.routingPenIdx = Number(tr.dataset.penIdx);
     el("routing-pen-idx").value = String(state.routingPenIdx);
-    if (state.data) updateRouting();
+    if (state.data && state.activeLab === "routing") updateRouting();
   });
 
   // Molecular Slider & Table Row Click
   el("mol-bond-idx").addEventListener("input", (e) => {
     state.molBondIdx = Number(e.target.value);
-    if (state.data) updateMolecular();
+    if (state.data && state.activeLab === "molecular") updateMolecular();
   });
   el("molecular-table-body").addEventListener("click", (e) => {
     const tr = e.target.closest("tr[data-mol-idx]");
     if (!tr) return;
     state.molBondIdx = Number(tr.dataset.molIdx);
     el("mol-bond-idx").value = String(state.molBondIdx);
-    if (state.data) updateMolecular();
+    if (state.data && state.activeLab === "molecular") updateMolecular();
   });
 
   // Viewport & Reset Controls
