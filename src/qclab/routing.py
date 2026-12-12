@@ -135,6 +135,7 @@ def run_routing_benchmark(seed: int = 42) -> dict[str, Any]:
             {
                 "penalty_a": penalty_a,
                 "ground_state_feasible": gs_feasible,
+                "ground_state_matrix": bits[gs_idx].astype(int).tolist(),
                 "ground_state_tour": gs_tour,
                 "ground_state_edges": gs_edges,
                 "ground_state_length": round(best_len, 4) if best_len is not None else None,

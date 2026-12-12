@@ -15,6 +15,9 @@ dependencies = [
   "scipy>=1.11",
 ]
 
+[project.scripts]
+qclab = "qclab.cli:main"
+
 [project.optional-dependencies]
 dev = [
   "pytest>=8.0",

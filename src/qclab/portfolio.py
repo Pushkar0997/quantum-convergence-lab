@@ -280,6 +280,7 @@ def run_portfolio_benchmark(seed: int = 42) -> dict[str, Any]:
             {"name": name, "expected_return": float(ret), "volatility": float(vol)}
             for name, ret, vol in zip(ASSET_NAMES, EXPECTED_RETURNS, _VOLS)
         ],
+        "covariance_matrix": np.round(COVARIANCE, 6).tolist(),
         "budget": budget,
         "seed": seed,
         "sweeps": sweeps,

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-12T17:24:17Z",
+  "generated_at_utc": "2026-12-12T17:47:34Z",
   "seed": 42,
   "runtime": {
     "python": "3.13.7",
@@ -570,6 +570,88 @@
           "volatility": 0.08
         }
       ],
+      "covariance_matrix": [
+        [
+          0.0576,
+          -0.00216,
+          0.029952,
+          0.00168,
+          0.063984,
+          0.01596,
+          0.01872,
+          0.002304
+        ],
+        [
+          -0.00216,
+          0.0036,
+          -0.001728,
+          0.001848,
+          -0.00372,
+          -0.00057,
+          0.00018,
+          0.003264
+        ],
+        [
+          0.029952,
+          -0.001728,
+          0.0256,
+          0.00224,
+          0.035712,
+          0.016416,
+          0.0144,
+          0.002304
+        ],
+        [
+          0.00168,
+          0.001848,
+          0.00224,
+          0.0196,
+          0.000868,
+          0.00665,
+          0.00168,
+          0.003136
+        ],
+        [
+          0.063984,
+          -0.00372,
+          0.035712,
+          0.000868,
+          0.0961,
+          0.01767,
+          0.02046,
+          0.001984
+        ],
+        [
+          0.01596,
+          -0.00057,
+          0.016416,
+          0.00665,
+          0.01767,
+          0.0361,
+          0.00798,
+          0.00228
+        ],
+        [
+          0.01872,
+          0.00018,
+          0.0144,
+          0.00168,
+          0.02046,
+          0.00798,
+          0.0225,
+          0.0024
+        ],
+        [
+          0.002304,
+          0.003264,
+          0.002304,
+          0.003136,
+          0.001984,
+          0.00228,
+          0.0024,
+          0.0064
+        ]
+      ],
       "budget": 4,
       "seed": 42,
       "sweeps": [
@@ -591,7 +673,7 @@
             "volatility": 0.1134,
             "sharpe": 0.571,
             "feasibility_rate": 1.0,
-            "wall_ms": 6.362,
+            "wall_ms": 50.507,
             "frontier_samples": [
               {
                 "bitstring": "00011011",
@@ -926,7 +1008,7 @@
             "sharpe": 0.571,
             "feasibility_rate": 0.9814,
             "depth_2q_gates": 112,
-            "wall_ms": 303.67,
+            "wall_ms": 269.78,
             "optimality_gap": 0.0,
             "approx_ratio": 1.0
           },
@@ -949,7 +1031,7 @@
             "sharpe": 0.571,
             "feasibility_rate": 0.9766,
             "depth_2q_gates": 112,
-            "wall_ms": 204.69,
+            "wall_ms": 134.91,
             "optimality_gap": 0.0,
             "approx_ratio": 1.0
           }
@@ -972,7 +1054,7 @@
             "volatility": 0.0694,
             "sharpe": 0.465,
             "feasibility_rate": 1.0,
-            "wall_ms": 5.876,
+            "wall_ms": 8.689,
             "frontier_samples": [
               {
                 "bitstring": "01010011",
@@ -1307,7 +1389,7 @@
             "sharpe": 0.465,
             "feasibility_rate": 0.9727,
             "depth_2q_gates": 112,
-            "wall_ms": 465.12,
+            "wall_ms": 452.62,
             "optimality_gap": 0.0,
             "approx_ratio": 1.0
           },
@@ -1330,7 +1412,7 @@
             "sharpe": 0.465,
             "feasibility_rate": 0.9775,
             "depth_2q_gates": 112,
-            "wall_ms": 162.2,
+            "wall_ms": 172.53,
             "optimality_gap": 0.0,
             "approx_ratio": 1.0
           }
@@ -1353,7 +1435,7 @@
             "volatility": 0.0694,
             "sharpe": 0.465,
             "feasibility_rate": 1.0,
-            "wall_ms": 4.24,
+            "wall_ms": 4.453,
             "frontier_samples": [
               {
                 "bitstring": "01010011",
@@ -1688,7 +1770,7 @@
             "sharpe": 0.465,
             "feasibility_rate": 0.8652,
             "depth_2q_gates": 112,
-            "wall_ms": 203.11,
+            "wall_ms": 217.85,
             "optimality_gap": 0.0,
             "approx_ratio": 1.0
           },
@@ -1711,13 +1793,13 @@
             "sharpe": 0.465,
             "feasibility_rate": 0.353,
             "depth_2q_gates": 112,
-            "wall_ms": 183.82,
+            "wall_ms": 189.28,
             "optimality_gap": 0.0,
             "approx_ratio": 1.0
           }
         }
       ],
-      "honest_verdict": "CLASSICAL_DOMINATES_RUNTIME_AT_N=8: Exact MILP finds the guaranteed global optimum in 5.88 ms (~27.6x faster than statevector QAOA). CVaR-QAOA (alpha=0.25) achieves approx_ratio=1.0 with 97.8% feasible shots \u2014 valuable for algorithmic research on larger non-convex constraints, not NISQ speedup at N=8."
+      "honest_verdict": "CLASSICAL_DOMINATES_RUNTIME_AT_N=8: Exact MILP finds the guaranteed global optimum in 8.69 ms (~19.9x faster than statevector QAOA). CVaR-QAOA (alpha=0.25) achieves approx_ratio=1.0 with 97.8% feasible shots \u2014 valuable for algorithmic research on larger non-convex constraints, not NISQ speedup at N=8."
     },
     "routing": {
       "domain": "routing_qubo",
@@ -1793,13 +1875,30 @@
           "Hub Hadapsar"
         ],
         "tour_length": 14.1505,
-        "wall_ms": 0.02
+        "wall_ms": 0.019
       },
       "seed": 42,
       "penalty_sweep": [
         {
           "penalty_a": 0.5,
           "ground_state_feasible": false,
+          "ground_state_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
           "ground_state_tour": [],
           "ground_state_edges": [],
           "ground_state_length": null,
@@ -1807,11 +1906,28 @@
           "sampled_feasibility_rate": 0.0,
           "sampled_optimal_rate": 0.0,
           "energy_span": 84.2,
-          "wall_ms": 0.78
+          "wall_ms": 3.2
         },
         {
           "penalty_a": 1.5,
           "ground_state_feasible": false,
+          "ground_state_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
           "ground_state_tour": [],
           "ground_state_edges": [],
           "ground_state_length": null,
@@ -1819,11 +1935,28 @@
           "sampled_feasibility_rate": 0.0,
           "sampled_optimal_rate": 0.0,
           "energy_span": 104.2,
-          "wall_ms": 0.46
+          "wall_ms": 0.65
         },
         {
           "penalty_a": 3.0,
           "ground_state_feasible": false,
+          "ground_state_matrix": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
           "ground_state_tour": [],
           "ground_state_edges": [
             [
@@ -1836,11 +1969,28 @@
           "sampled_feasibility_rate": 0.0029,
           "sampled_optimal_rate": 0.0029,
           "energy_span": 134.44,
-          "wall_ms": 0.49
+          "wall_ms": 0.48
         },
         {
           "penalty_a": 5.0,
           "ground_state_feasible": true,
+          "ground_state_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
           "ground_state_tour": [
             0,
             3,
@@ -1870,11 +2020,28 @@
           "sampled_feasibility_rate": 0.8804,
           "sampled_optimal_rate": 0.8057,
           "energy_span": 180.05,
-          "wall_ms": 0.48
+          "wall_ms": 0.49
         },
         {
           "penalty_a": 8.0,
           "ground_state_feasible": true,
+          "ground_state_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
           "ground_state_tour": [
             0,
             3,
@@ -1909,6 +2076,23 @@
         {
           "penalty_a": 14.0,
           "ground_state_feasible": true,
+          "ground_state_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
           "ground_state_tour": [
             0,
             3,
@@ -1938,7 +2122,7 @@
           "sampled_feasibility_rate": 1.0,
           "sampled_optimal_rate": 0.8066,
           "energy_span": 396.05,
-          "wall_ms": 0.47
+          "wall_ms": 0.43
         }
       ],
       "sweet_spot_penalty": 8.0,
@@ -1954,7 +2138,7 @@
       "max_hf_error_mha": 221.35,
       "max_vqe_error_mha": 0.0,
       "max_sqd_error_mha": 0.0,
-      "wall_ms": 153.04,
+      "wall_ms": 187.23,
       "seed": 42,
       "curve": [
         {
@@ -1963,6 +2147,10 @@
           "hf_hartree": -0.904362,
           "vqe_hartree": -0.914151,
           "sqd_hartree": -0.914151,
+          "e_dbl_hartree": 1.850928,
+          "coupling_k12_hartree": 0.164517,
+          "prob_bonding_01": 0.9965,
+          "prob_antibonding_10": 0.0035,
           "hf_error_mha": 9.788,
           "vqe_error_mha": 0.0,
           "sqd_error_mha": 0.0,
@@ -1977,6 +2165,10 @@
           "hf_hartree": -1.042997,
           "vqe_hartree": -1.055161,
           "sqd_hartree": -1.055161,
+          "e_dbl_hartree": 1.289328,
+          "coupling_k12_hartree": 0.168872,
+          "prob_bonding_01": 0.9948,
+          "prob_antibonding_10": 0.0052,
           "hf_error_mha": 12.164,
           "vqe_error_mha": 0.0,
           "sqd_error_mha": 0.0,
@@ -1991,6 +2183,10 @@
           "hf_hartree": -1.101129,
           "vqe_hartree": -1.116287,
           "sqd_hartree": -1.116287,
+          "e_dbl_hartree": 0.874929,
+          "coupling_k12_hartree": 0.173732,
+          "prob_bonding_01": 0.9924,
+          "prob_antibonding_10": 0.0076,
           "hf_error_mha": 15.158,
           "vqe_error_mha": 0.0,
           "sqd_error_mha": 0.0,
@@ -2005,6 +2201,10 @@
           "hf_hartree": -1.11735,
           "vqe_hartree": -1.136191,
           "sqd_hartree": -1.136191,
+          "e_dbl_hartree": 0.564475,
+          "coupling_k12_hartree": 0.179002,
+          "prob_bonding_01": 0.989,
+          "prob_antibonding_10": 0.011,
           "hf_error_mha": 18.841,
           "vqe_error_mha": 0.0,
           "sqd_error_mha": 0.0,
@@ -2019,6 +2219,10 @@
           "hf_hartree": -1.11676,
           "vqe_hartree": -1.137285,
           "sqd_hartree": -1.137285,
+          "e_dbl_hartree": 0.462619,
+          "coupling_k12_hartree": 0.181211,
+          "prob_bonding_01": 0.9873,
+          "prob_antibonding_10": 0.0127,
           "hf_error_mha": 20.525,
           "vqe_error_mha": 0.0,
           "sqd_error_mha": 0.0,
@@ -2033,6 +2237,10 @@
           "hf_hartree": -1.102511,
           "vqe_hartree": -1.128363,
           "sqd_hartree": -1.128363,
+          "e_dbl_hartree": 0.232475,
+          "coupling_k12_hartree": 0.187563,
+          "prob_bonding_01": 0.9814,
+          "prob_antibonding_10": 0.0186,
           "hf_error_mha": 25.852,
           "vqe_error_mha": 0.0,
           "sqd_error_mha": 0.0,
@@ -2047,6 +2255,10 @@
           "hf_hartree": -1.06611,
           "vqe_hartree": -1.101151,
           "sqd_hartree": -1.101151,
+          "e_dbl_hartree": 0.004006,
+          "coupling_k12_hartree": 0.196791,
+          "prob_bonding_01": 0.9693,
+          "prob_antibonding_10": 0.0307,
           "hf_error_mha": 35.042,
           "vqe_error_mha": 0.0,
           "sqd_error_mha": 0.0,
@@ -2061,6 +2273,10 @@
           "hf_hartree": -1.005108,
           "vqe_hartree": -1.056742,
           "sqd_hartree": -1.056742,
+          "e_dbl_hartree": -0.204349,
+          "coupling_k12_hartree": 0.209792,
+          "prob_bonding_01": 0.9429,
+          "prob_antibonding_10": 0.0571,
           "hf_error_mha": 51.634,
           "vqe_error_mha": 0.0,
           "sqd_error_mha": 0.0,
@@ -2075,6 +2291,10 @@
           "hf_hartree": -0.941481,
           "vqe_hartree": -1.015469,
           "sqd_hartree": -1.015469,
+          "e_dbl_hartree": -0.34321,
+          "coupling_k12_hartree": 0.223023,
+          "prob_bonding_01": 0.9009,
+          "prob_antibonding_10": 0.0991,
           "hf_error_mha": 73.988,
           "vqe_error_mha": 0.0,
           "sqd_error_mha": 0.0,
@@ -2089,6 +2309,10 @@
           "hf_hartree": -0.881733,
           "vqe_hartree": -0.983474,
           "sqd_hartree": -0.983474,
+          "e_dbl_hartree": -0.436498,
+          "coupling_k12_hartree": 0.235902,
+          "prob_bonding_01": 0.8432,
+          "prob_antibonding_10": 0.1568,
           "hf_error_mha": 101.741,
           "vqe_error_mha": 0.0,
           "sqd_error_mha": 0.0,
@@ -2103,6 +2327,10 @@
           "hf_hartree": -0.828849,
           "vqe_hartree": -0.961818,
           "sqd_hartree": -0.961818,
+          "e_dbl_hartree": -0.49921,
+          "coupling_k12_hartree": 0.248018,
+          "prob_bonding_01": 0.7767,
+          "prob_antibonding_10": 0.2233,
           "hf_error_mha": 132.969,
           "vqe_error_mha": 0.0,
           "sqd_error_mha": 0.0,
@@ -2117,6 +2345,10 @@
           "hf_hartree": -0.783793,
           "vqe_hartree": -0.948642,
           "sqd_hartree": -0.948642,
+          "e_dbl_hartree": -0.541281,
+          "coupling_k12_hartree": 0.259139,
+          "prob_bonding_01": 0.7119,
+          "prob_antibonding_10": 0.2881,
           "hf_error_mha": 164.849,
           "vqe_error_mha": 0.0,
           "sqd_error_mha": 0.0,
@@ -2131,6 +2363,10 @@
           "hf_hartree": -0.746402,
           "vqe_hartree": -0.941225,
           "sqd_hartree": -0.941225,
+          "e_dbl_hartree": -0.569325,
+          "coupling_k12_hartree": 0.269175,
+          "prob_bonding_01": 0.6562,
+          "prob_antibonding_10": 0.3438,
           "hf_error_mha": 194.824,
           "vqe_error_mha": 0.0,
           "sqd_error_mha": 0.0,
@@ -2145,6 +2381,10 @@
           "hf_hartree": -0.71591,
           "vqe_hartree": -0.937256,
           "sqd_hartree": -0.937256,
+          "e_dbl_hartree": -0.587786,
+          "coupling_k12_hartree": 0.278125,
+          "prob_bonding_01": 0.6122,
+          "prob_antibonding_10": 0.3878,
           "hf_error_mha": 221.346,
           "vqe_error_mha": 0.0,
           "sqd_error_mha": 0.0,
