@@ -1,0 +1,2160 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-12T17:24:17Z",
+  "seed": 42,
+  "runtime": {
+    "python": "3.13.7",
+    "numpy": "2.3.3",
+    "scipy": "1.16.3"
+  },
+  "labs": {
+    "pqc": {
+      "domain": "pqc_crypto",
+      "title": "Post-Quantum Cryptography (NIST FIPS 203/204/205 & Mosca Risk)",
+      "algorithms": [
+        {
+          "id": "x25519",
+          "name": "X25519 (Classical ECDH)",
+          "family": "KEM",
+          "standard": "RFC 7748",
+          "quantum_safe": false,
+          "nist_level": 0,
+          "public_key_bytes": 32,
+          "ciphertext_or_sig_bytes": 32,
+          "status": "CRITICAL_RSA_ECC",
+          "wire_bytes": 64,
+          "overhead_ratio_vs_ecc": 1.0
+        },
+        {
+          "id": "rsa-2048",
+          "name": "RSA-2048",
+          "family": "Signature / Key Exchange",
+          "standard": "PKCS#1 / NIST SP 800-56B",
+          "quantum_safe": false,
+          "nist_level": 0,
+          "public_key_bytes": 294,
+          "ciphertext_or_sig_bytes": 256,
+          "status": "CRITICAL_RSA_ECC",
+          "wire_bytes": 550,
+          "overhead_ratio_vs_ecc": 4.3
+        },
+        {
+          "id": "ecdsa-p256",
+          "name": "ECDSA P-256",
+          "family": "Signature",
+          "standard": "FIPS 186-5",
+          "quantum_safe": false,
+          "nist_level": 0,
+          "public_key_bytes": 64,
+          "ciphertext_or_sig_bytes": 64,
+          "status": "CRITICAL_RSA_ECC",
+          "wire_bytes": 128,
+          "overhead_ratio_vs_ecc": 1.0
+        },
+        {
+          "id": "x25519-mlkem768",
+          "name": "X25519MLKEM768 (TLS Hybrid)",
+          "family": "KEM",
+          "standard": "IETF TLS 1.3 Hybrid / FIPS 203",
+          "quantum_safe": true,
+          "nist_level": 3,
+          "public_key_bytes": 1216,
+          "ciphertext_or_sig_bytes": 1120,
+          "status": "TRANSITIONAL_HYBRID",
+          "wire_bytes": 2336,
+          "overhead_ratio_vs_ecc": 36.5
+        },
+        {
+          "id": "ml-kem-512",
+          "name": "ML-KEM-512",
+          "family": "KEM",
+          "standard": "NIST FIPS 203",
+          "quantum_safe": true,
+          "nist_level": 1,
+          "public_key_bytes": 800,
+          "ciphertext_or_sig_bytes": 768,
+          "status": "PQC_COMPLIANT",
+          "wire_bytes": 1568,
+          "overhead_ratio_vs_ecc": 24.5
+        },
+        {
+          "id": "ml-kem-768",
+          "name": "ML-KEM-768",
+          "family": "KEM",
+          "standard": "NIST FIPS 203",
+          "quantum_safe": true,
+          "nist_level": 3,
+          "public_key_bytes": 1184,
+          "ciphertext_or_sig_bytes": 1088,
+          "status": "PQC_COMPLIANT",
+          "wire_bytes": 2272,
+          "overhead_ratio_vs_ecc": 35.5
+        },
+        {
+          "id": "ml-kem-1024",
+          "name": "ML-KEM-1024",
+          "family": "KEM",
+          "standard": "NIST FIPS 203",
+          "quantum_safe": true,
+          "nist_level": 5,
+          "public_key_bytes": 1568,
+          "ciphertext_or_sig_bytes": 1568,
+          "status": "PQC_COMPLIANT",
+          "wire_bytes": 3136,
+          "overhead_ratio_vs_ecc": 49.0
+        },
+        {
+          "id": "ml-dsa-44",
+          "name": "ML-DSA-44",
+          "family": "Signature",
+          "standard": "NIST FIPS 204",
+          "quantum_safe": true,
+          "nist_level": 2,
+          "public_key_bytes": 1312,
+          "ciphertext_or_sig_bytes": 2420,
+          "status": "PQC_COMPLIANT",
+          "wire_bytes": 3732,
+          "overhead_ratio_vs_ecc": 29.16
+        },
+        {
+          "id": "ml-dsa-65",
+          "name": "ML-DSA-65",
+          "family": "Signature",
+          "standard": "NIST FIPS 204",
+          "quantum_safe": true,
+          "nist_level": 3,
+          "public_key_bytes": 1952,
+          "ciphertext_or_sig_bytes": 3309,
+          "status": "PQC_COMPLIANT",
+          "wire_bytes": 5261,
+          "overhead_ratio_vs_ecc": 41.1
+        },
+        {
+          "id": "ml-dsa-87",
+          "name": "ML-DSA-87",
+          "family": "Signature",
+          "standard": "NIST FIPS 204",
+          "quantum_safe": true,
+          "nist_level": 5,
+          "public_key_bytes": 2592,
+          "ciphertext_or_sig_bytes": 4627,
+          "status": "PQC_COMPLIANT",
+          "wire_bytes": 7219,
+          "overhead_ratio_vs_ecc": 56.4
+        },
+        {
+          "id": "slh-dsa-128s",
+          "name": "SLH-DSA-SHA2-128s",
+          "family": "Signature",
+          "standard": "NIST FIPS 205",
+          "quantum_safe": true,
+          "nist_level": 1,
+          "public_key_bytes": 32,
+          "ciphertext_or_sig_bytes": 7856,
+          "status": "PQC_COMPLIANT",
+          "wire_bytes": 7888,
+          "overhead_ratio_vs_ecc": 61.62
+        }
+      ],
+      "tls_handshake_comparison": {
+        "classical_x25519_ecdsa_bytes": 192,
+        "pqc_hybrid_mlkem768_mldsa65_bytes": 7597,
+        "handshake_expansion_factor": 39.57,
+        "fits_single_tcp_initcwnd_14kb": true
+      },
+      "mosca_default": {
+        "x_shelf_life_years": 7.0,
+        "y_migration_years": 4.0,
+        "z_crqc_horizon_years": 10.0,
+        "safety_margin_years": -1.0,
+        "exposed_today": true,
+        "tier": "EXPOSED_NOW"
+      },
+      "mosca_surface": [
+        {
+          "x_shelf_life_years": 1.0,
+          "y_migration_years": 1.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": 8.0,
+          "exposed_today": false,
+          "tier": "MONITOR"
+        },
+        {
+          "x_shelf_life_years": 1.0,
+          "y_migration_years": 3.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": 6.0,
+          "exposed_today": false,
+          "tier": "MONITOR"
+        },
+        {
+          "x_shelf_life_years": 1.0,
+          "y_migration_years": 5.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": 4.0,
+          "exposed_today": false,
+          "tier": "MONITOR"
+        },
+        {
+          "x_shelf_life_years": 1.0,
+          "y_migration_years": 7.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": 2.0,
+          "exposed_today": false,
+          "tier": "ACTION_REQUIRED"
+        },
+        {
+          "x_shelf_life_years": 1.0,
+          "y_migration_years": 9.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": 0.0,
+          "exposed_today": false,
+          "tier": "ACTION_REQUIRED"
+        },
+        {
+          "x_shelf_life_years": 3.0,
+          "y_migration_years": 1.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": 6.0,
+          "exposed_today": false,
+          "tier": "MONITOR"
+        },
+        {
+          "x_shelf_life_years": 3.0,
+          "y_migration_years": 3.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": 4.0,
+          "exposed_today": false,
+          "tier": "MONITOR"
+        },
+        {
+          "x_shelf_life_years": 3.0,
+          "y_migration_years": 5.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": 2.0,
+          "exposed_today": false,
+          "tier": "ACTION_REQUIRED"
+        },
+        {
+          "x_shelf_life_years": 3.0,
+          "y_migration_years": 7.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": 0.0,
+          "exposed_today": false,
+          "tier": "ACTION_REQUIRED"
+        },
+        {
+          "x_shelf_life_years": 3.0,
+          "y_migration_years": 9.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -2.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 5.0,
+          "y_migration_years": 1.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": 4.0,
+          "exposed_today": false,
+          "tier": "MONITOR"
+        },
+        {
+          "x_shelf_life_years": 5.0,
+          "y_migration_years": 3.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": 2.0,
+          "exposed_today": false,
+          "tier": "ACTION_REQUIRED"
+        },
+        {
+          "x_shelf_life_years": 5.0,
+          "y_migration_years": 5.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": 0.0,
+          "exposed_today": false,
+          "tier": "ACTION_REQUIRED"
+        },
+        {
+          "x_shelf_life_years": 5.0,
+          "y_migration_years": 7.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -2.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 5.0,
+          "y_migration_years": 9.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -4.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 7.0,
+          "y_migration_years": 1.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": 2.0,
+          "exposed_today": false,
+          "tier": "ACTION_REQUIRED"
+        },
+        {
+          "x_shelf_life_years": 7.0,
+          "y_migration_years": 3.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": 0.0,
+          "exposed_today": false,
+          "tier": "ACTION_REQUIRED"
+        },
+        {
+          "x_shelf_life_years": 7.0,
+          "y_migration_years": 5.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -2.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 7.0,
+          "y_migration_years": 7.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -4.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 7.0,
+          "y_migration_years": 9.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -6.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 9.0,
+          "y_migration_years": 1.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": 0.0,
+          "exposed_today": false,
+          "tier": "ACTION_REQUIRED"
+        },
+        {
+          "x_shelf_life_years": 9.0,
+          "y_migration_years": 3.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -2.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 9.0,
+          "y_migration_years": 5.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -4.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 9.0,
+          "y_migration_years": 7.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -6.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 9.0,
+          "y_migration_years": 9.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -8.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 11.0,
+          "y_migration_years": 1.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -2.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 11.0,
+          "y_migration_years": 3.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -4.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 11.0,
+          "y_migration_years": 5.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -6.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 11.0,
+          "y_migration_years": 7.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -8.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 11.0,
+          "y_migration_years": 9.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -10.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 13.0,
+          "y_migration_years": 1.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -4.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 13.0,
+          "y_migration_years": 3.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -6.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 13.0,
+          "y_migration_years": 5.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -8.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 13.0,
+          "y_migration_years": 7.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -10.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 13.0,
+          "y_migration_years": 9.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -12.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 15.0,
+          "y_migration_years": 1.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -6.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 15.0,
+          "y_migration_years": 3.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -8.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 15.0,
+          "y_migration_years": 5.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -10.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 15.0,
+          "y_migration_years": 7.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -12.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        },
+        {
+          "x_shelf_life_years": 15.0,
+          "y_migration_years": 9.0,
+          "z_crqc_horizon_years": 10.0,
+          "safety_margin_years": -14.0,
+          "exposed_today": true,
+          "tier": "EXPOSED_NOW"
+        }
+      ],
+      "sample_snippet": "import hashlib\nfrom cryptography.hazmat.primitives.asymmetric import rsa, ec\n\n# Legacy asymmetric key generation vulnerable to Harvest-Now-Decrypt-Later\nprivate_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)\nsigning_key = ec.generate_private_key(ec.SECP256R1())\njwt_alg = \"RS256\"\nlegacy_digest = hashlib.sha1(b\"session-payload\").hexdigest()",
+      "sample_findings": [
+        {
+          "line": 5,
+          "algorithm": "RSA",
+          "severity": "CRITICAL_RSA_ECC",
+          "match": "rsa.generate_private_key",
+          "recommendation": "Migrate key exchange to X25519MLKEM768 / ML-KEM-768 (FIPS 203) and signatures to ML-DSA-65 (FIPS 204)."
+        },
+        {
+          "line": 6,
+          "algorithm": "ECC / DH",
+          "severity": "CRITICAL_RSA_ECC",
+          "match": "ec.generate_private_key",
+          "recommendation": "Replace classical ECC/DH key agreement with hybrid X25519MLKEM768 and signatures with ML-DSA-65."
+        },
+        {
+          "line": 7,
+          "algorithm": "RSA",
+          "severity": "CRITICAL_RSA_ECC",
+          "match": "RS256",
+          "recommendation": "Migrate key exchange to X25519MLKEM768 / ML-KEM-768 (FIPS 203) and signatures to ML-DSA-65 (FIPS 204)."
+        },
+        {
+          "line": 8,
+          "algorithm": "Legacy Hash",
+          "severity": "LEGACY_HASH",
+          "match": "hashlib.sha1(b'session-payload').hexdigest",
+          "recommendation": "Upgrade legacy hash digests to SHA-256 or SHA-384 (CNSA 2.0 minimum)."
+        }
+      ],
+      "honest_verdict": "PQC_IMMEDIATE_MIGRATION_VIABLE: X25519MLKEM768 + ML-DSA-65 expands TLS key+sig payload from 192 B to 7597 B (39.6x), still fitting comfortably inside a standard 14.6 KB TCP initial congestion window."
+    },
+    "portfolio": {
+      "domain": "portfolio_cvar",
+      "title": "Financial Portfolio & CVaR Optimization (Exact MILP vs. QAOA / CVaR-VQE)",
+      "assets": [
+        {
+          "name": "US Tech",
+          "expected_return": 0.145,
+          "volatility": 0.24
+        },
+        {
+          "name": "US Treasuries",
+          "expected_return": 0.042,
+          "volatility": 0.06
+        },
+        {
+          "name": "Global Equity",
+          "expected_return": 0.095,
+          "volatility": 0.16
+        },
+        {
+          "name": "Gold",
+          "expected_return": 0.068,
+          "volatility": 0.14
+        },
+        {
+          "name": "Semiconductors",
+          "expected_return": 0.172,
+          "volatility": 0.31
+        },
+        {
+          "name": "Energy Infra",
+          "expected_return": 0.088,
+          "volatility": 0.19
+        },
+        {
+          "name": "Healthcare",
+          "expected_return": 0.104,
+          "volatility": 0.15
+        },
+        {
+          "name": "IG Corp Bonds",
+          "expected_return": 0.055,
+          "volatility": 0.08
+        }
+      ],
+      "budget": 4,
+      "seed": 42,
+      "sweeps": [
+        {
+          "risk_aversion_lambda": 0.5,
+          "budget_b": 4,
+          "classical": {
+            "solver": "Exact Enumeration + HiGHS MILP Check",
+            "highs_verified": true,
+            "best_bitstring": "00011011",
+            "selected_assets": [
+              "Gold",
+              "Semiconductors",
+              "Healthcare",
+              "IG Corp Bonds"
+            ],
+            "objective": -0.29617,
+            "expected_return": 0.0997,
+            "volatility": 0.1134,
+            "sharpe": 0.571,
+            "feasibility_rate": 1.0,
+            "wall_ms": 6.362,
+            "frontier_samples": [
+              {
+                "bitstring": "00011011",
+                "assets": [
+                  "Gold",
+                  "Semiconductors",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.29617,
+                "expected_return": 0.0997,
+                "volatility": 0.1134,
+                "sharpe": 0.571
+              },
+              {
+                "bitstring": "01011010",
+                "assets": [
+                  "US Treasuries",
+                  "Gold",
+                  "Semiconductors",
+                  "Healthcare"
+                ],
+                "objective": -0.29378,
+                "expected_return": 0.0965,
+                "volatility": 0.1074,
+                "sharpe": 0.573
+              },
+              {
+                "bitstring": "00011110",
+                "assets": [
+                  "Gold",
+                  "Semiconductors",
+                  "Energy Infra",
+                  "Healthcare"
+                ],
+                "objective": -0.28954,
+                "expected_return": 0.108,
+                "volatility": 0.1334,
+                "sharpe": 0.547
+              },
+              {
+                "bitstring": "10010011",
+                "assets": [
+                  "US Tech",
+                  "Gold",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.28903,
+                "expected_return": 0.093,
+                "volatility": 0.1018,
+                "sharpe": 0.57
+              },
+              {
+                "bitstring": "00001111",
+                "assets": [
+                  "Semiconductors",
+                  "Energy Infra",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.28568,
+                "expected_return": 0.1047,
+                "volatility": 0.1291,
+                "sharpe": 0.54
+              },
+              {
+                "bitstring": "11010010",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Gold",
+                  "Healthcare"
+                ],
+                "objective": -0.2854,
+                "expected_return": 0.0897,
+                "volatility": 0.0959,
+                "sharpe": 0.571
+              },
+              {
+                "bitstring": "01001110",
+                "assets": [
+                  "US Treasuries",
+                  "Semiconductors",
+                  "Energy Infra",
+                  "Healthcare"
+                ],
+                "objective": -0.28485,
+                "expected_return": 0.1015,
+                "volatility": 0.1231,
+                "sharpe": 0.54
+              },
+              {
+                "bitstring": "10010110",
+                "assets": [
+                  "US Tech",
+                  "Gold",
+                  "Energy Infra",
+                  "Healthcare"
+                ],
+                "objective": -0.28443,
+                "expected_return": 0.1012,
+                "volatility": 0.1228,
+                "sharpe": 0.54
+              },
+              {
+                "bitstring": "01001011",
+                "assets": [
+                  "US Treasuries",
+                  "Semiconductors",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.28413,
+                "expected_return": 0.0932,
+                "volatility": 0.1054,
+                "sharpe": 0.553
+              },
+              {
+                "bitstring": "10011010",
+                "assets": [
+                  "US Tech",
+                  "Gold",
+                  "Semiconductors",
+                  "Healthcare"
+                ],
+                "objective": -0.28371,
+                "expected_return": 0.1222,
+                "volatility": 0.1602,
+                "sharpe": 0.545
+              },
+              {
+                "bitstring": "00111010",
+                "assets": [
+                  "Global Equity",
+                  "Gold",
+                  "Semiconductors",
+                  "Healthcare"
+                ],
+                "objective": -0.28174,
+                "expected_return": 0.1097,
+                "volatility": 0.1402,
+                "sharpe": 0.533
+              },
+              {
+                "bitstring": "10000111",
+                "assets": [
+                  "US Tech",
+                  "Energy Infra",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.28106,
+                "expected_return": 0.098,
+                "volatility": 0.1178,
+                "sharpe": 0.535
+              },
+              {
+                "bitstring": "10110010",
+                "assets": [
+                  "US Tech",
+                  "Global Equity",
+                  "Gold",
+                  "Healthcare"
+                ],
+                "objective": -0.28068,
+                "expected_return": 0.103,
+                "volatility": 0.1281,
+                "sharpe": 0.531
+              },
+              {
+                "bitstring": "11000110",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Energy Infra",
+                  "Healthcare"
+                ],
+                "objective": -0.27899,
+                "expected_return": 0.0948,
+                "volatility": 0.1118,
+                "sharpe": 0.534
+              },
+              {
+                "bitstring": "11000011",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.27624,
+                "expected_return": 0.0865,
+                "volatility": 0.0934,
+                "sharpe": 0.552
+              },
+              {
+                "bitstring": "10011001",
+                "assets": [
+                  "US Tech",
+                  "Gold",
+                  "Semiconductors",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.27619,
+                "expected_return": 0.11,
+                "volatility": 0.1431,
+                "sharpe": 0.524
+              },
+              {
+                "bitstring": "11011000",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Gold",
+                  "Semiconductors"
+                ],
+                "objective": -0.27605,
+                "expected_return": 0.1067,
+                "volatility": 0.1374,
+                "sharpe": 0.522
+              },
+              {
+                "bitstring": "11001010",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Semiconductors",
+                  "Healthcare"
+                ],
+                "objective": -0.27564,
+                "expected_return": 0.1157,
+                "volatility": 0.153,
+                "sharpe": 0.528
+              },
+              {
+                "bitstring": "10001011",
+                "assets": [
+                  "US Tech",
+                  "Semiconductors",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.27485,
+                "expected_return": 0.119,
+                "volatility": 0.1586,
+                "sharpe": 0.53
+              },
+              {
+                "bitstring": "01101010",
+                "assets": [
+                  "US Treasuries",
+                  "Global Equity",
+                  "Semiconductors",
+                  "Healthcare"
+                ],
+                "objective": -0.2738,
+                "expected_return": 0.1032,
+                "volatility": 0.1319,
+                "sharpe": 0.517
+              },
+              {
+                "bitstring": "00101011",
+                "assets": [
+                  "Global Equity",
+                  "Semiconductors",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.27344,
+                "expected_return": 0.1065,
+                "volatility": 0.1381,
+                "sharpe": 0.518
+              },
+              {
+                "bitstring": "10100011",
+                "assets": [
+                  "US Tech",
+                  "Global Equity",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.27287,
+                "expected_return": 0.0997,
+                "volatility": 0.1256,
+                "sharpe": 0.516
+              },
+              {
+                "bitstring": "11100010",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Global Equity",
+                  "Healthcare"
+                ],
+                "objective": -0.27199,
+                "expected_return": 0.0965,
+                "volatility": 0.1194,
+                "sharpe": 0.515
+              },
+              {
+                "bitstring": "00011101",
+                "assets": [
+                  "Gold",
+                  "Semiconductors",
+                  "Energy Infra",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.27131,
+                "expected_return": 0.0957,
+                "volatility": 0.1182,
+                "sharpe": 0.514
+              }
+            ]
+          },
+          "qaoa_standard": {
+            "solver": "QAOA (p=2, CVaR alpha=1.0)",
+            "p_layers": 2,
+            "cvar_alpha": 1.0,
+            "seed": 42,
+            "shots": 2048,
+            "best_bitstring": "00011011",
+            "selected_assets": [
+              "Gold",
+              "Semiconductors",
+              "Healthcare",
+              "IG Corp Bonds"
+            ],
+            "objective": -0.29617,
+            "expected_return": 0.0997,
+            "volatility": 0.1134,
+            "sharpe": 0.571,
+            "feasibility_rate": 0.9814,
+            "depth_2q_gates": 112,
+            "wall_ms": 303.67,
+            "optimality_gap": 0.0,
+            "approx_ratio": 1.0
+          },
+          "qaoa_cvar": {
+            "solver": "QAOA (p=2, CVaR alpha=0.25)",
+            "p_layers": 2,
+            "cvar_alpha": 0.25,
+            "seed": 42,
+            "shots": 2048,
+            "best_bitstring": "00011011",
+            "selected_assets": [
+              "Gold",
+              "Semiconductors",
+              "Healthcare",
+              "IG Corp Bonds"
+            ],
+            "objective": -0.29617,
+            "expected_return": 0.0997,
+            "volatility": 0.1134,
+            "sharpe": 0.571,
+            "feasibility_rate": 0.9766,
+            "depth_2q_gates": 112,
+            "wall_ms": 204.69,
+            "optimality_gap": 0.0,
+            "approx_ratio": 1.0
+          }
+        },
+        {
+          "risk_aversion_lambda": 1.5,
+          "budget_b": 4,
+          "classical": {
+            "solver": "Exact Enumeration + HiGHS MILP Check",
+            "highs_verified": true,
+            "best_bitstring": "01010011",
+            "selected_assets": [
+              "US Treasuries",
+              "Gold",
+              "Healthcare",
+              "IG Corp Bonds"
+            ],
+            "objective": -0.15333,
+            "expected_return": 0.0673,
+            "volatility": 0.0694,
+            "sharpe": 0.465,
+            "feasibility_rate": 1.0,
+            "wall_ms": 5.876,
+            "frontier_samples": [
+              {
+                "bitstring": "01010011",
+                "assets": [
+                  "US Treasuries",
+                  "Gold",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.15333,
+                "expected_return": 0.0673,
+                "volatility": 0.0694,
+                "sharpe": 0.465
+              },
+              {
+                "bitstring": "11010001",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Gold",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.14898,
+                "expected_return": 0.0775,
+                "volatility": 0.0819,
+                "sharpe": 0.519
+              },
+              {
+                "bitstring": "01100011",
+                "assets": [
+                  "US Treasuries",
+                  "Global Equity",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.14639,
+                "expected_return": 0.074,
+                "volatility": 0.079,
+                "sharpe": 0.494
+              },
+              {
+                "bitstring": "01110010",
+                "assets": [
+                  "US Treasuries",
+                  "Global Equity",
+                  "Gold",
+                  "Healthcare"
+                ],
+                "objective": -0.14619,
+                "expected_return": 0.0772,
+                "volatility": 0.0824,
+                "sharpe": 0.513
+              },
+              {
+                "bitstring": "01110001",
+                "assets": [
+                  "US Treasuries",
+                  "Global Equity",
+                  "Gold",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.14401,
+                "expected_return": 0.065,
+                "volatility": 0.0695,
+                "sharpe": 0.432
+              },
+              {
+                "bitstring": "01000111",
+                "assets": [
+                  "US Treasuries",
+                  "Energy Infra",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.1395,
+                "expected_return": 0.0722,
+                "volatility": 0.0789,
+                "sharpe": 0.472
+              },
+              {
+                "bitstring": "11010010",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Gold",
+                  "Healthcare"
+                ],
+                "objective": -0.13821,
+                "expected_return": 0.0897,
+                "volatility": 0.0959,
+                "sharpe": 0.571
+              },
+              {
+                "bitstring": "11000011",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.13673,
+                "expected_return": 0.0865,
+                "volatility": 0.0934,
+                "sharpe": 0.552
+              },
+              {
+                "bitstring": "00110011",
+                "assets": [
+                  "Global Equity",
+                  "Gold",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.13237,
+                "expected_return": 0.0805,
+                "volatility": 0.0889,
+                "sharpe": 0.512
+              },
+              {
+                "bitstring": "01011001",
+                "assets": [
+                  "US Treasuries",
+                  "Gold",
+                  "Semiconductors",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.12631,
+                "expected_return": 0.0843,
+                "volatility": 0.0937,
+                "sharpe": 0.526
+              },
+              {
+                "bitstring": "01010110",
+                "assets": [
+                  "US Treasuries",
+                  "Gold",
+                  "Energy Infra",
+                  "Healthcare"
+                ],
+                "objective": -0.126,
+                "expected_return": 0.0755,
+                "volatility": 0.0856,
+                "sharpe": 0.473
+              },
+              {
+                "bitstring": "10010011",
+                "assets": [
+                  "US Tech",
+                  "Gold",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.12309,
+                "expected_return": 0.093,
+                "volatility": 0.1018,
+                "sharpe": 0.57
+              },
+              {
+                "bitstring": "00010111",
+                "assets": [
+                  "Gold",
+                  "Energy Infra",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.11572,
+                "expected_return": 0.0788,
+                "volatility": 0.0911,
+                "sharpe": 0.48
+              },
+              {
+                "bitstring": "11000101",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Energy Infra",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.11122,
+                "expected_return": 0.0825,
+                "volatility": 0.0955,
+                "sharpe": 0.497
+              },
+              {
+                "bitstring": "01011010",
+                "assets": [
+                  "US Treasuries",
+                  "Gold",
+                  "Semiconductors",
+                  "Healthcare"
+                ],
+                "objective": -0.10935,
+                "expected_return": 0.0965,
+                "volatility": 0.1074,
+                "sharpe": 0.573
+              },
+              {
+                "bitstring": "01100101",
+                "assets": [
+                  "US Treasuries",
+                  "Global Equity",
+                  "Energy Infra",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.10655,
+                "expected_return": 0.07,
+                "volatility": 0.085,
+                "sharpe": 0.412
+              },
+              {
+                "bitstring": "01001011",
+                "assets": [
+                  "US Treasuries",
+                  "Semiconductors",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.1064,
+                "expected_return": 0.0932,
+                "volatility": 0.1054,
+                "sharpe": 0.553
+              },
+              {
+                "bitstring": "01010101",
+                "assets": [
+                  "US Treasuries",
+                  "Gold",
+                  "Energy Infra",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.10463,
+                "expected_return": 0.0633,
+                "volatility": 0.0786,
+                "sharpe": 0.359
+              },
+              {
+                "bitstring": "11010100",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Gold",
+                  "Energy Infra"
+                ],
+                "objective": -0.09743,
+                "expected_return": 0.0857,
+                "volatility": 0.1012,
+                "sharpe": 0.502
+              },
+              {
+                "bitstring": "11100001",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Global Equity",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.09539,
+                "expected_return": 0.0843,
+                "volatility": 0.1003,
+                "sharpe": 0.491
+              },
+              {
+                "bitstring": "11110000",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Global Equity",
+                  "Gold"
+                ],
+                "objective": -0.0949,
+                "expected_return": 0.0875,
+                "volatility": 0.1031,
+                "sharpe": 0.509
+              },
+              {
+                "bitstring": "01110100",
+                "assets": [
+                  "US Treasuries",
+                  "Global Equity",
+                  "Gold",
+                  "Energy Infra"
+                ],
+                "objective": -0.09108,
+                "expected_return": 0.0733,
+                "volatility": 0.0917,
+                "sharpe": 0.417
+              },
+              {
+                "bitstring": "00011011",
+                "assets": [
+                  "Gold",
+                  "Semiconductors",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.09052,
+                "expected_return": 0.0997,
+                "volatility": 0.1134,
+                "sharpe": 0.571
+              },
+              {
+                "bitstring": "01100110",
+                "assets": [
+                  "US Treasuries",
+                  "Global Equity",
+                  "Energy Infra",
+                  "Healthcare"
+                ],
+                "objective": -0.08727,
+                "expected_return": 0.0823,
+                "volatility": 0.1004,
+                "sharpe": 0.471
+              }
+            ]
+          },
+          "qaoa_standard": {
+            "solver": "QAOA (p=2, CVaR alpha=1.0)",
+            "p_layers": 2,
+            "cvar_alpha": 1.0,
+            "seed": 42,
+            "shots": 2048,
+            "best_bitstring": "01010011",
+            "selected_assets": [
+              "US Treasuries",
+              "Gold",
+              "Healthcare",
+              "IG Corp Bonds"
+            ],
+            "objective": -0.15333,
+            "expected_return": 0.0673,
+            "volatility": 0.0694,
+            "sharpe": 0.465,
+            "feasibility_rate": 0.9727,
+            "depth_2q_gates": 112,
+            "wall_ms": 465.12,
+            "optimality_gap": 0.0,
+            "approx_ratio": 1.0
+          },
+          "qaoa_cvar": {
+            "solver": "QAOA (p=2, CVaR alpha=0.25)",
+            "p_layers": 2,
+            "cvar_alpha": 0.25,
+            "seed": 42,
+            "shots": 2048,
+            "best_bitstring": "01010011",
+            "selected_assets": [
+              "US Treasuries",
+              "Gold",
+              "Healthcare",
+              "IG Corp Bonds"
+            ],
+            "objective": -0.15333,
+            "expected_return": 0.0673,
+            "volatility": 0.0694,
+            "sharpe": 0.465,
+            "feasibility_rate": 0.9775,
+            "depth_2q_gates": 112,
+            "wall_ms": 162.2,
+            "optimality_gap": 0.0,
+            "approx_ratio": 1.0
+          }
+        },
+        {
+          "risk_aversion_lambda": 3.0,
+          "budget_b": 4,
+          "classical": {
+            "solver": "Exact Enumeration + HiGHS MILP Check",
+            "highs_verified": true,
+            "best_bitstring": "01010011",
+            "selected_assets": [
+              "US Treasuries",
+              "Gold",
+              "Healthcare",
+              "IG Corp Bonds"
+            ],
+            "objective": -0.03765,
+            "expected_return": 0.0673,
+            "volatility": 0.0694,
+            "sharpe": 0.465,
+            "feasibility_rate": 1.0,
+            "wall_ms": 4.24,
+            "frontier_samples": [
+              {
+                "bitstring": "01010011",
+                "assets": [
+                  "US Treasuries",
+                  "Gold",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.03765,
+                "expected_return": 0.0673,
+                "volatility": 0.0694,
+                "sharpe": 0.465
+              },
+              {
+                "bitstring": "01110001",
+                "assets": [
+                  "US Treasuries",
+                  "Global Equity",
+                  "Gold",
+                  "IG Corp Bonds"
+                ],
+                "objective": -0.02802,
+                "expected_return": 0.065,
+                "volatility": 0.0695,
+                "sharpe": 0.432
+              },
+              {
+                "bitstring": "01100011",
+                "assets": [
+                  "US Treasuries",
+                  "Global Equity",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": 0.00322,
+                "expected_return": 0.074,
+                "volatility": 0.079,
+                "sharpe": 0.494
+              },
+              {
+                "bitstring": "01000111",
+                "assets": [
+                  "US Treasuries",
+                  "Energy Infra",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": 0.01,
+                "expected_return": 0.0722,
+                "volatility": 0.0789,
+                "sharpe": 0.472
+              },
+              {
+                "bitstring": "11010001",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Gold",
+                  "IG Corp Bonds"
+                ],
+                "objective": 0.01203,
+                "expected_return": 0.0775,
+                "volatility": 0.0819,
+                "sharpe": 0.519
+              },
+              {
+                "bitstring": "01110010",
+                "assets": [
+                  "US Treasuries",
+                  "Global Equity",
+                  "Gold",
+                  "Healthcare"
+                ],
+                "objective": 0.01662,
+                "expected_return": 0.0772,
+                "volatility": 0.0824,
+                "sharpe": 0.513
+              },
+              {
+                "bitstring": "01010101",
+                "assets": [
+                  "US Treasuries",
+                  "Gold",
+                  "Energy Infra",
+                  "IG Corp Bonds"
+                ],
+                "objective": 0.04375,
+                "expected_return": 0.0633,
+                "volatility": 0.0786,
+                "sharpe": 0.359
+              },
+              {
+                "bitstring": "01010110",
+                "assets": [
+                  "US Treasuries",
+                  "Gold",
+                  "Energy Infra",
+                  "Healthcare"
+                ],
+                "objective": 0.05001,
+                "expected_return": 0.0755,
+                "volatility": 0.0856,
+                "sharpe": 0.473
+              },
+              {
+                "bitstring": "00110011",
+                "assets": [
+                  "Global Equity",
+                  "Gold",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": 0.05726,
+                "expected_return": 0.0805,
+                "volatility": 0.0889,
+                "sharpe": 0.512
+              },
+              {
+                "bitstring": "01100101",
+                "assets": [
+                  "US Treasuries",
+                  "Global Equity",
+                  "Energy Infra",
+                  "IG Corp Bonds"
+                ],
+                "objective": 0.0669,
+                "expected_return": 0.07,
+                "volatility": 0.085,
+                "sharpe": 0.412
+              },
+              {
+                "bitstring": "11000011",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": 0.07255,
+                "expected_return": 0.0865,
+                "volatility": 0.0934,
+                "sharpe": 0.552
+              },
+              {
+                "bitstring": "11010010",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Gold",
+                  "Healthcare"
+                ],
+                "objective": 0.08259,
+                "expected_return": 0.0897,
+                "volatility": 0.0959,
+                "sharpe": 0.571
+              },
+              {
+                "bitstring": "00010111",
+                "assets": [
+                  "Gold",
+                  "Energy Infra",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": 0.08356,
+                "expected_return": 0.0788,
+                "volatility": 0.0911,
+                "sharpe": 0.48
+              },
+              {
+                "bitstring": "01011001",
+                "assets": [
+                  "US Treasuries",
+                  "Gold",
+                  "Semiconductors",
+                  "IG Corp Bonds"
+                ],
+                "objective": 0.08438,
+                "expected_return": 0.0843,
+                "volatility": 0.0937,
+                "sharpe": 0.526
+              },
+              {
+                "bitstring": "11000101",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Energy Infra",
+                  "IG Corp Bonds"
+                ],
+                "objective": 0.10757,
+                "expected_return": 0.0825,
+                "volatility": 0.0955,
+                "sharpe": 0.497
+              },
+              {
+                "bitstring": "01110100",
+                "assets": [
+                  "US Treasuries",
+                  "Global Equity",
+                  "Gold",
+                  "Energy Infra"
+                ],
+                "objective": 0.11084,
+                "expected_return": 0.0733,
+                "volatility": 0.0917,
+                "sharpe": 0.417
+              },
+              {
+                "bitstring": "10010011",
+                "assets": [
+                  "US Tech",
+                  "Gold",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": 0.12582,
+                "expected_return": 0.093,
+                "volatility": 0.1018,
+                "sharpe": 0.57
+              },
+              {
+                "bitstring": "11100001",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Global Equity",
+                  "IG Corp Bonds"
+                ],
+                "objective": 0.14622,
+                "expected_return": 0.0843,
+                "volatility": 0.1003,
+                "sharpe": 0.491
+              },
+              {
+                "bitstring": "11010100",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Gold",
+                  "Energy Infra"
+                ],
+                "objective": 0.14815,
+                "expected_return": 0.0857,
+                "volatility": 0.1012,
+                "sharpe": 0.502
+              },
+              {
+                "bitstring": "01100110",
+                "assets": [
+                  "US Treasuries",
+                  "Global Equity",
+                  "Energy Infra",
+                  "Healthcare"
+                ],
+                "objective": 0.15447,
+                "expected_return": 0.0823,
+                "volatility": 0.1004,
+                "sharpe": 0.471
+              },
+              {
+                "bitstring": "00110101",
+                "assets": [
+                  "Global Equity",
+                  "Gold",
+                  "Energy Infra",
+                  "IG Corp Bonds"
+                ],
+                "objective": 0.15526,
+                "expected_return": 0.0765,
+                "volatility": 0.098,
+                "sharpe": 0.423
+              },
+              {
+                "bitstring": "11110000",
+                "assets": [
+                  "US Tech",
+                  "US Treasuries",
+                  "Global Equity",
+                  "Gold"
+                ],
+                "objective": 0.16019,
+                "expected_return": 0.0875,
+                "volatility": 0.1031,
+                "sharpe": 0.509
+              },
+              {
+                "bitstring": "01001011",
+                "assets": [
+                  "US Treasuries",
+                  "Semiconductors",
+                  "Healthcare",
+                  "IG Corp Bonds"
+                ],
+                "objective": 0.16021,
+                "expected_return": 0.0932,
+                "volatility": 0.1054,
+                "sharpe": 0.553
+              },
+              {
+                "bitstring": "01011010",
+                "assets": [
+                  "US Treasuries",
+                  "Gold",
+                  "Semiconductors",
+                  "Healthcare"
+                ],
+                "objective": 0.1673,
+                "expected_return": 0.0965,
+                "volatility": 0.1074,
+                "sharpe": 0.573
+              }
+            ]
+          },
+          "qaoa_standard": {
+            "solver": "QAOA (p=2, CVaR alpha=1.0)",
+            "p_layers": 2,
+            "cvar_alpha": 1.0,
+            "seed": 42,
+            "shots": 2048,
+            "best_bitstring": "01010011",
+            "selected_assets": [
+              "US Treasuries",
+              "Gold",
+              "Healthcare",
+              "IG Corp Bonds"
+            ],
+            "objective": -0.03765,
+            "expected_return": 0.0673,
+            "volatility": 0.0694,
+            "sharpe": 0.465,
+            "feasibility_rate": 0.8652,
+            "depth_2q_gates": 112,
+            "wall_ms": 203.11,
+            "optimality_gap": 0.0,
+            "approx_ratio": 1.0
+          },
+          "qaoa_cvar": {
+            "solver": "QAOA (p=2, CVaR alpha=0.25)",
+            "p_layers": 2,
+            "cvar_alpha": 0.25,
+            "seed": 42,
+            "shots": 2048,
+            "best_bitstring": "01010011",
+            "selected_assets": [
+              "US Treasuries",
+              "Gold",
+              "Healthcare",
+              "IG Corp Bonds"
+            ],
+            "objective": -0.03765,
+            "expected_return": 0.0673,
+            "volatility": 0.0694,
+            "sharpe": 0.465,
+            "feasibility_rate": 0.353,
+            "depth_2q_gates": 112,
+            "wall_ms": 183.82,
+            "optimality_gap": 0.0,
+            "approx_ratio": 1.0
+          }
+        }
+      ],
+      "honest_verdict": "CLASSICAL_DOMINATES_RUNTIME_AT_N=8: Exact MILP finds the guaranteed global optimum in 5.88 ms (~27.6x faster than statevector QAOA). CVaR-QAOA (alpha=0.25) achieves approx_ratio=1.0 with 97.8% feasible shots \u2014 valuable for algorithmic research on larger non-convex constraints, not NISQ speedup at N=8."
+    },
+    "routing": {
+      "domain": "routing_qubo",
+      "title": "Logistics Routing & QUBO Penalty Scaling (Exact TSP vs. 9-Qubit QUBO)",
+      "cities": [
+        {
+          "id": 0,
+          "name": "Depot Pune",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "id": 1,
+          "name": "Hub Chakan",
+          "x": 2.4,
+          "y": 1.8,
+          "z": 0.4
+        },
+        {
+          "id": 2,
+          "name": "Hub Hinjewadi",
+          "x": -2.1,
+          "y": 2.2,
+          "z": -0.3
+        },
+        {
+          "id": 3,
+          "name": "Hub Hadapsar",
+          "x": 1.9,
+          "y": -2.0,
+          "z": 0.2
+        }
+      ],
+      "distance_matrix": [
+        [
+          0.0,
+          3.0,
+          3.041,
+          2.759
+        ],
+        [
+          3.0,
+          0.0,
+          4.518,
+          3.833
+        ],
+        [
+          3.041,
+          4.518,
+          0.0,
+          5.8
+        ],
+        [
+          2.759,
+          3.833,
+          5.8,
+          0.0
+        ]
+      ],
+      "exact_baseline": {
+        "solver": "Exact Enumeration (Global Optimum)",
+        "tour": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "tour_names": [
+          "Depot Pune",
+          "Hub Hinjewadi",
+          "Hub Chakan",
+          "Hub Hadapsar"
+        ],
+        "tour_length": 14.1505,
+        "wall_ms": 0.02
+      },
+      "seed": 42,
+      "penalty_sweep": [
+        {
+          "penalty_a": 0.5,
+          "ground_state_feasible": false,
+          "ground_state_tour": [],
+          "ground_state_edges": [],
+          "ground_state_length": null,
+          "optimality_gap_pct": null,
+          "sampled_feasibility_rate": 0.0,
+          "sampled_optimal_rate": 0.0,
+          "energy_span": 84.2,
+          "wall_ms": 0.78
+        },
+        {
+          "penalty_a": 1.5,
+          "ground_state_feasible": false,
+          "ground_state_tour": [],
+          "ground_state_edges": [],
+          "ground_state_length": null,
+          "optimality_gap_pct": null,
+          "sampled_feasibility_rate": 0.0,
+          "sampled_optimal_rate": 0.0,
+          "energy_span": 104.2,
+          "wall_ms": 0.46
+        },
+        {
+          "penalty_a": 3.0,
+          "ground_state_feasible": false,
+          "ground_state_tour": [],
+          "ground_state_edges": [
+            [
+              0,
+              3
+            ]
+          ],
+          "ground_state_length": null,
+          "optimality_gap_pct": null,
+          "sampled_feasibility_rate": 0.0029,
+          "sampled_optimal_rate": 0.0029,
+          "energy_span": 134.44,
+          "wall_ms": 0.49
+        },
+        {
+          "penalty_a": 5.0,
+          "ground_state_feasible": true,
+          "ground_state_tour": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "ground_state_edges": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "ground_state_length": 14.1505,
+          "optimality_gap_pct": 0.0,
+          "sampled_feasibility_rate": 0.8804,
+          "sampled_optimal_rate": 0.8057,
+          "energy_span": 180.05,
+          "wall_ms": 0.48
+        },
+        {
+          "penalty_a": 8.0,
+          "ground_state_feasible": true,
+          "ground_state_tour": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "ground_state_edges": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "ground_state_length": 14.1505,
+          "optimality_gap_pct": 0.0,
+          "sampled_feasibility_rate": 1.0,
+          "sampled_optimal_rate": 0.8804,
+          "energy_span": 252.05,
+          "wall_ms": 0.43
+        },
+        {
+          "penalty_a": 14.0,
+          "ground_state_feasible": true,
+          "ground_state_tour": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "ground_state_edges": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "ground_state_length": 14.1505,
+          "optimality_gap_pct": 0.0,
+          "sampled_feasibility_rate": 1.0,
+          "sampled_optimal_rate": 0.8066,
+          "energy_span": 396.05,
+          "wall_ms": 0.47
+        }
+      ],
+      "sweet_spot_penalty": 8.0,
+      "honest_verdict": "PENALTY_TUNING_IS_CRITICAL: At A=0.5 the QUBO ground state is infeasible (0 valid constraints), while A=8.0 achieves feasible global optimum (100.0% feasible shots, 88.0% exact hits). Excessive penalties (A=14.0) compress hardware precision; classical OR-Tools/exact solvers still dominate N<=100 today."
+    },
+    "molecular": {
+      "domain": "molecular_sqd",
+      "title": "Molecular Ground-State Chemistry (Ab-Initio STO-3G H2: FCI vs. HF, VQE & SQD)",
+      "molecule": "H2 (First-Principles STO-3G Integrals, 2-Qubit Singlet Sector)",
+      "chemical_accuracy_mha": 1.6,
+      "equilibrium_bond_angstrom": 0.74,
+      "equilibrium_fci_hartree": -1.137285,
+      "max_hf_error_mha": 221.35,
+      "max_vqe_error_mha": 0.0,
+      "max_sqd_error_mha": 0.0,
+      "wall_ms": 153.04,
+      "seed": 42,
+      "curve": [
+        {
+          "bond_length_angstrom": 0.4,
+          "fci_hartree": -0.914151,
+          "hf_hartree": -0.904362,
+          "vqe_hartree": -0.914151,
+          "sqd_hartree": -0.914151,
+          "hf_error_mha": 9.788,
+          "vqe_error_mha": 0.0,
+          "sqd_error_mha": 0.0,
+          "vqe_theta_rad": 0.0594,
+          "sqd_subspace_dim": 2,
+          "vqe_within_chemical_accuracy": true,
+          "sqd_within_chemical_accuracy": true
+        },
+        {
+          "bond_length_angstrom": 0.5,
+          "fci_hartree": -1.055161,
+          "hf_hartree": -1.042997,
+          "vqe_hartree": -1.055161,
+          "sqd_hartree": -1.055161,
+          "hf_error_mha": 12.164,
+          "vqe_error_mha": 0.0,
+          "sqd_error_mha": 0.0,
+          "vqe_theta_rad": 0.0719,
+          "sqd_subspace_dim": 2,
+          "vqe_within_chemical_accuracy": true,
+          "sqd_within_chemical_accuracy": true
+        },
+        {
+          "bond_length_angstrom": 0.6,
+          "fci_hartree": -1.116287,
+          "hf_hartree": -1.101129,
+          "vqe_hartree": -1.116287,
+          "sqd_hartree": -1.116287,
+          "hf_error_mha": 15.158,
+          "vqe_error_mha": 0.0,
+          "sqd_error_mha": 0.0,
+          "vqe_theta_rad": 0.087,
+          "sqd_subspace_dim": 2,
+          "vqe_within_chemical_accuracy": true,
+          "sqd_within_chemical_accuracy": true
+        },
+        {
+          "bond_length_angstrom": 0.7,
+          "fci_hartree": -1.136191,
+          "hf_hartree": -1.11735,
+          "vqe_hartree": -1.136191,
+          "sqd_hartree": -1.136191,
+          "hf_error_mha": 18.841,
+          "vqe_error_mha": 0.0,
+          "sqd_error_mha": 0.0,
+          "vqe_theta_rad": 0.1049,
+          "sqd_subspace_dim": 2,
+          "vqe_within_chemical_accuracy": true,
+          "sqd_within_chemical_accuracy": true
+        },
+        {
+          "bond_length_angstrom": 0.74,
+          "fci_hartree": -1.137285,
+          "hf_hartree": -1.11676,
+          "vqe_hartree": -1.137285,
+          "sqd_hartree": -1.137285,
+          "hf_error_mha": 20.525,
+          "vqe_error_mha": 0.0,
+          "sqd_error_mha": 0.0,
+          "vqe_theta_rad": 0.1128,
+          "sqd_subspace_dim": 2,
+          "vqe_within_chemical_accuracy": true,
+          "sqd_within_chemical_accuracy": true
+        },
+        {
+          "bond_length_angstrom": 0.85,
+          "fci_hartree": -1.128363,
+          "hf_hartree": -1.102511,
+          "vqe_hartree": -1.128363,
+          "sqd_hartree": -1.128363,
+          "hf_error_mha": 25.852,
+          "vqe_error_mha": 0.0,
+          "sqd_error_mha": 0.0,
+          "vqe_theta_rad": 0.137,
+          "sqd_subspace_dim": 2,
+          "vqe_within_chemical_accuracy": true,
+          "sqd_within_chemical_accuracy": true
+        },
+        {
+          "bond_length_angstrom": 1.0,
+          "fci_hartree": -1.101151,
+          "hf_hartree": -1.06611,
+          "vqe_hartree": -1.101151,
+          "sqd_hartree": -1.101151,
+          "hf_error_mha": 35.042,
+          "vqe_error_mha": 0.0,
+          "sqd_error_mha": 0.0,
+          "vqe_theta_rad": 0.1762,
+          "sqd_subspace_dim": 2,
+          "vqe_within_chemical_accuracy": true,
+          "sqd_within_chemical_accuracy": true
+        },
+        {
+          "bond_length_angstrom": 1.2,
+          "fci_hartree": -1.056742,
+          "hf_hartree": -1.005108,
+          "vqe_hartree": -1.056742,
+          "sqd_hartree": -1.056742,
+          "hf_error_mha": 51.634,
+          "vqe_error_mha": 0.0,
+          "sqd_error_mha": 0.0,
+          "vqe_theta_rad": 0.2413,
+          "sqd_subspace_dim": 2,
+          "vqe_within_chemical_accuracy": true,
+          "sqd_within_chemical_accuracy": true
+        },
+        {
+          "bond_length_angstrom": 1.4,
+          "fci_hartree": -1.015469,
+          "hf_hartree": -0.941481,
+          "vqe_hartree": -1.015469,
+          "sqd_hartree": -1.015469,
+          "hf_error_mha": 73.988,
+          "vqe_error_mha": 0.0,
+          "sqd_error_mha": 0.0,
+          "vqe_theta_rad": 0.3203,
+          "sqd_subspace_dim": 2,
+          "vqe_within_chemical_accuracy": true,
+          "sqd_within_chemical_accuracy": true
+        },
+        {
+          "bond_length_angstrom": 1.6,
+          "fci_hartree": -0.983474,
+          "hf_hartree": -0.881733,
+          "vqe_hartree": -0.983474,
+          "sqd_hartree": -0.983474,
+          "hf_error_mha": 101.741,
+          "vqe_error_mha": 0.0,
+          "sqd_error_mha": 0.0,
+          "vqe_theta_rad": 0.4072,
+          "sqd_subspace_dim": 2,
+          "vqe_within_chemical_accuracy": true,
+          "sqd_within_chemical_accuracy": true
+        },
+        {
+          "bond_length_angstrom": 1.8,
+          "fci_hartree": -0.961818,
+          "hf_hartree": -0.828849,
+          "vqe_hartree": -0.961818,
+          "sqd_hartree": -0.961818,
+          "hf_error_mha": 132.969,
+          "vqe_error_mha": 0.0,
+          "sqd_error_mha": 0.0,
+          "vqe_theta_rad": 0.4921,
+          "sqd_subspace_dim": 2,
+          "vqe_within_chemical_accuracy": true,
+          "sqd_within_chemical_accuracy": true
+        },
+        {
+          "bond_length_angstrom": 2.0,
+          "fci_hartree": -0.948642,
+          "hf_hartree": -0.783793,
+          "vqe_hartree": -0.948642,
+          "sqd_hartree": -0.948642,
+          "hf_error_mha": 164.849,
+          "vqe_error_mha": 0.0,
+          "sqd_error_mha": 0.0,
+          "vqe_theta_rad": 0.5666,
+          "sqd_subspace_dim": 2,
+          "vqe_within_chemical_accuracy": true,
+          "sqd_within_chemical_accuracy": true
+        },
+        {
+          "bond_length_angstrom": 2.2,
+          "fci_hartree": -0.941225,
+          "hf_hartree": -0.746402,
+          "vqe_hartree": -0.941225,
+          "sqd_hartree": -0.941225,
+          "hf_error_mha": 194.824,
+          "vqe_error_mha": 0.0,
+          "sqd_error_mha": 0.0,
+          "vqe_theta_rad": 0.6265,
+          "sqd_subspace_dim": 2,
+          "vqe_within_chemical_accuracy": true,
+          "sqd_within_chemical_accuracy": true
+        },
+        {
+          "bond_length_angstrom": 2.4,
+          "fci_hartree": -0.937256,
+          "hf_hartree": -0.71591,
+          "vqe_hartree": -0.937256,
+          "sqd_hartree": -0.937256,
+          "hf_error_mha": 221.346,
+          "vqe_error_mha": 0.0,
+          "sqd_error_mha": 0.0,
+          "vqe_theta_rad": 0.6722,
+          "sqd_subspace_dim": 2,
+          "vqe_within_chemical_accuracy": true,
+          "sqd_within_chemical_accuracy": true
+        }
+      ],
+      "honest_verdict": "CORRELATION_RECOVERED_AT_SMALL_SCALE: Restricted Hartree-Fock fails dissociation (max error 221.3 mHa vs. 1.6 mHa chemical accuracy), whereas UCCSD-VQE (max 0.000 mHa) and particle-conserving SQD (max 0.000 mHa) match exact FCI (eq -1.1373 Ha at 0.74 A). 2-qubit H2 is classically trivial; frontier value lies in scaling SQD to >40 active orbitals."
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Molecular Ground-State Chemistry: Exact FCI vs. Hartree-Fock, VQE, and SQD for H2 (STO-3G)."""
+"""Molecular Ground-State Chemistry: First-Principles STO-3G H2 (Exact FCI vs. HF, VQE & SQD)."""
 
 from __future__ import annotations
 
@@ -8,94 +8,157 @@ from typing import Any
 import numpy as np
 from scipy.linalg import eigh
 from scipy.optimize import minimize
+from scipy.special import erf
 
 CHEMICAL_ACCURACY_MHA = 1.6
+ANGSTROM_TO_BOHR = 1.8897259886
 
-# Standard 2-qubit Bravyi-Kitaev H2 (STO-3G) Pauli Hamiltonian coefficients across bond lengths R (Angstrom).
-# H(R) = g0*II + g1*Z0 + g2*Z1 + g3*Z0Z1 + g4*(X0X1 + Y0Y1)
-# Source reference: O'Malley et al., Phys. Rev. X 6, 031007 (2016) Table I interpolated grid.
-H2_COEFFS: list[tuple[float, float, float, float, float, float]] = [
-    (0.40, 0.4609, 0.6889, -0.6889, -0.0129, 0.1645),
-    (0.50, 0.1231, 0.5831, -0.5831, -0.0125, 0.1686),
-    (0.60, -0.1145, 0.4884, -0.4884, -0.0121, 0.1731),
-    (0.70, -0.2784, 0.4052, -0.4052, -0.0115, 0.1782),
-    (0.74, -0.3276, 0.3755, -0.3755, -0.0112, 0.1809),  # Equilibrium geometry (~0.74 A)
-    (0.85, -0.4228, 0.3052, -0.3052, -0.0102, 0.1881),
-    (1.00, -0.5053, 0.2288, -0.2288, -0.0086, 0.1979),
-    (1.20, -0.5698, 0.1538, -0.1538, -0.0064, 0.2102),
-    (1.40, -0.6085, 0.1014, -0.1014, -0.0044, 0.2211),
-    (1.60, -0.6318, 0.0658, -0.0658, -0.0029, 0.2303),
-    (1.80, -0.6462, 0.0422, -0.0422, -0.0018, 0.2377),
-    (2.00, -0.6551, 0.0268, -0.0268, -0.0011, 0.2435),
-    (2.20, -0.6606, 0.0169, -0.0169, -0.0007, 0.2478),
-    (2.40, -0.6641, 0.0106, -0.0106, -0.0004, 0.2511),
+# Exact STO-3G 1s contracted Gaussian basis for Hydrogen (zeta = 1.24, Szabo & Ostlund Table 3.8).
+_ZETA = 1.24
+_ALPHAS = np.array([0.109818, 0.405771, 2.22766], dtype=float) * (_ZETA**2)
+_COEFS = np.array([0.444635, 0.535328, 0.154329], dtype=float)
+_NORMS = (2.0 * _ALPHAS / np.pi) ** 0.75
+
+BOND_LENGTHS_ANGSTROM = [
+    0.40, 0.50, 0.60, 0.70, 0.74, 0.85, 1.00, 1.20, 1.40, 1.60, 1.80, 2.00, 2.20, 2.40,
 ]
 
 _I = np.eye(2, dtype=np.complex128)
 _X = np.array([[0, 1], [1, 0]], dtype=np.complex128)
 _Y = np.array([[0, -1j], [1j, 0]], dtype=np.complex128)
 _Z = np.array([[1, 0], [0, -1]], dtype=np.complex128)
-
-_II = np.kron(_I, _I)
-_ZI = np.kron(_Z, _I)
-_IZ = np.kron(_I, _Z)
-_ZZ = np.kron(_Z, _Z)
-_XX = np.kron(_X, _X)
-_YY = np.kron(_Y, _Y)
+_II, _ZI, _IZ, _ZZ = np.kron(_I, _I), np.kron(_Z, _I), np.kron(_I, _Z), np.kron(_Z, _Z)
+_XX, _YY = np.kron(_X, _X), np.kron(_Y, _Y)
 
 
-def build_h2_hamiltonian(g0: float, g1: float, g2: float, g3: float, g4: float) -> np.ndarray:
-    """Assemble exact 4x4 Hermitian Hamiltonian matrix in computational basis {|00>,|01>,|10>,|11>}."""
+def _boys0(t: float) -> float:
+    if t < 1e-10:
+        return 1.0 - t / 3.0
+    return float(0.5 * np.sqrt(np.pi / t) * erf(np.sqrt(t)))
+
+
+def _sto3g_h2_integrals(r_angstrom: float) -> tuple[float, float, float, float, float]:
+    """Compute exact STO-3G H2 MO integrals (h11, h22, J11, J22, K12, E_nuc) from first principles."""
+    r = r_angstrom * ANGSTROM_TO_BOHR
+    centers = np.array([0.0, r], dtype=float)
+    s_ao = np.zeros((2, 2), dtype=float)
+    t_ao = np.zeros((2, 2), dtype=float)
+    v_ao = np.zeros((2, 2), dtype=float)
+
+    for i in range(2):
+        for j in range(2):
+            rab2 = (centers[i] - centers[j]) ** 2
+            for p in range(3):
+                for q in range(3):
+                    a, b = _ALPHAS[p], _ALPHAS[q]
+                    w = _COEFS[p] * _COEFS[q] * _NORMS[p] * _NORMS[q]
+                    ab = a + b
+                    mu = a * b / ab
+                    rp = (a * centers[i] + b * centers[j]) / ab
+                    s_pq = (np.pi / ab) ** 1.5 * np.exp(-mu * rab2)
+                    t_pq = mu * (3.0 - 2.0 * mu * rab2) * s_pq
+                    v_pq = 0.0
+                    for rc in centers:
+                        v_pq += -2.0 * (np.pi / ab) * np.exp(-mu * rab2) * _boys0(ab * (rp - rc) ** 2)
+                    s_ao[i, j] += w * s_pq
+                    t_ao[i, j] += w * t_pq
+                    v_ao[i, j] += w * v_pq
+
+    # Symmetry-adapted molecular orbitals: sigma_g (bonding) and sigma_u (antibonding)
+    c_mo = np.array(
+        [
+            [1.0 / np.sqrt(2.0 * (1.0 + s_ao[0, 1])), 1.0 / np.sqrt(2.0 * (1.0 - s_ao[0, 1]))],
+            [1.0 / np.sqrt(2.0 * (1.0 + s_ao[0, 1])), -1.0 / np.sqrt(2.0 * (1.0 - s_ao[0, 1]))],
+        ],
+        dtype=float,
+    )
+    h_mo = c_mo.T @ (t_ao + v_ao) @ c_mo
+
+    # Exact two-electron repulsion integrals (ij|kl) in AO basis
+    eri_ao = np.zeros((2, 2, 2, 2), dtype=float)
+    for i in range(2):
+        for j in range(2):
+            rab2 = (centers[i] - centers[j]) ** 2
+            for k in range(2):
+                for l in range(2):
+                    rcd2 = (centers[k] - centers[l]) ** 2
+                    val = 0.0
+                    for p in range(3):
+                        for q in range(3):
+                            a, b = _ALPHAS[p], _ALPHAS[q]
+                            ab = a + b
+                            rp = (a * centers[i] + b * centers[j]) / ab
+                            pref_ab = _COEFS[p] * _COEFS[q] * _NORMS[p] * _NORMS[q] * np.exp(-a * b / ab * rab2)
+                            for m in range(3):
+                                for n in range(3):
+                                    c, d = _ALPHAS[m], _ALPHAS[n]
+                                    cd = c + d
+                                    rq = (c * centers[k] + d * centers[l]) / cd
+                                    pref_cd = _COEFS[m] * _COEFS[n] * _NORMS[m] * _NORMS[n] * np.exp(-c * d / cd * rcd2)
+                                    t_arg = (ab * cd / (ab + cd)) * (rp - rq) ** 2
+                                    eri_p = (2.0 * np.pi**2.5) / (ab * cd * np.sqrt(ab + cd)) * _boys0(t_arg)
+                                    val += pref_ab * pref_cd * eri_p
+                    eri_ao[i, j, k, l] = val
+
+    eri_mo = np.einsum("ip,jq,ijkl,kr,ls->pqrs", c_mo, c_mo, eri_ao, c_mo, c_mo)
+    e_nuc = 1.0 / r
+    return float(h_mo[0, 0]), float(h_mo[1, 1]), float(eri_mo[0, 0, 0, 0]), float(eri_mo[1, 1, 1, 1]), float(eri_mo[0, 1, 0, 1]), e_nuc
+
+
+def build_h2_hamiltonian(r_angstrom: float) -> np.ndarray:
+    """Build exact 2-qubit particle-conserving STO-3G H2 Hamiltonian at bond length R (Angstrom).
+
+    Basis states: |01> = Hartree-Fock (sigma_g^2), |10> = doubly excited (sigma_u^2).
+    """
+    h11, h22, j11, j22, k12, e_nuc = _sto3g_h2_integrals(r_angstrom)
+    e_hf = 2.0 * h11 + j11 + e_nuc
+    e_dbl = 2.0 * h22 + j22 + e_nuc
+    # Encode exact 2-electron singlet sector {|01>, |10>} into 2-qubit Pauli form
+    g0 = 0.5 * (e_hf + e_dbl) + 0.5
+    g1 = 0.25 * (e_hf - e_dbl)
+    g2 = -g1
+    g3 = 0.5  # Shifts non-particle-conserving |00>, |11> states upward by +1.0 Ha
+    g4 = 0.5 * k12
     return g0 * _II + g1 * _ZI + g2 * _IZ + g3 * _ZZ + g4 * (_XX + _YY)
 
 
 def uccsd_state(theta: float) -> np.ndarray:
-    """Exact 1-parameter double-excitation UCCSD ansatz on the {|01>, |10>} particle-conserving sector."""
+    """Exact 1-parameter double-excitation UCCSD ansatz on the {|01>, |10>} singlet sector."""
     psi = np.zeros(4, dtype=np.complex128)
-    psi[1] = np.cos(theta)  # |01> Hartree-Fock reference
-    psi[2] = -np.sin(theta)  # |10> doubly excited configuration
+    psi[1] = np.cos(theta)  # |01> Hartree-Fock reference (sigma_g^2)
+    psi[2] = -np.sin(theta)  # |10> doubly excited state (sigma_u^2)
     return psi
 
 
-def solve_bond_point(
-    row: tuple[float, float, float, float, float, float],
-    rng: np.random.Generator,
-    shots: int = 2048,
-) -> dict[str, Any]:
+def solve_bond_point(r_ang: float, rng: np.random.Generator, shots: int = 2048) -> dict[str, Any]:
     """Compare Exact FCI, Hartree-Fock, UCCSD-VQE, and noisy Subspace Diagonalization (SQD)."""
-    r_ang, g0, g1, g2, g3, g4 = row
-    h_mat = build_h2_hamiltonian(g0, g1, g2, g3, g4)
+    h_mat = build_h2_hamiltonian(r_ang)
 
-    # 1. Exact FCI (diagonalization gold reference)
-    evals, evecs = eigh(h_mat)
+    evals = eigh(h_mat, eigvals_only=True)
     e_fci = float(evals[0])
 
-    # 2. Hartree-Fock reference state |01> (no electron correlation)
     psi_hf = uccsd_state(0.0)
     e_hf = float(np.real(psi_hf.conj() @ h_mat @ psi_hf))
 
-    # 3. Parameterized VQE (exact expectation optimization)
     res_vqe = minimize(
         lambda t: float(np.real(uccsd_state(float(t[0])).conj() @ h_mat @ uccsd_state(float(t[0])))),
-        x0=np.array([0.15]),
+        x0=np.array([0.12]),
         method="BFGS",
     )
     theta_opt = float(res_vqe.x[0])
     e_vqe = float(res_vqe.fun)
 
-    # 4. Sample-based Quantum Diagonalization (SQD): sample configurations from noisy ansatz + diagonalize subspace
+    # Sample-based Quantum Diagonalization (SQD): finite-shot noisy sampling + subspace projection
     psi_opt = uccsd_state(theta_opt)
     probs = np.abs(psi_opt) ** 2
-    # Apply 2% depolarizing bit-flip noise to emulate NISQ sampling before configuration recovery
     noisy_probs = 0.98 * probs + 0.02 * 0.25
     noisy_probs /= noisy_probs.sum()
     counts = rng.multinomial(shots, noisy_probs)
-    # Retain particle-conserving configurations with >= 1% shot support (SQD subspace recovery)
-    subspace_idx = [i for i in (1, 2) if counts[i] >= max(1, int(0.01 * shots))]
+    # Retain all observed particle-conserving configurations (SQD subspace recovery)
+    subspace_idx = [i for i in (1, 2) if counts[i] >= 1]
     if not subspace_idx:
         subspace_idx = [1]
-    h_sub = h_mat[np.ix_(subspace_idx, subspace_idx)]
-    e_sqd = float(eigh(h_sub, eigvals_only=True)[0])
+    e_sqd = float(eigh(h_mat[np.ix_(subspace_idx, subspace_idx)], eigvals_only=True)[0])
 
     hf_err_mha = abs(e_hf - e_fci) * 1000.0
     vqe_err_mha = abs(e_vqe - e_fci) * 1000.0
@@ -118,10 +181,10 @@ def solve_bond_point(
 
 
 def run_molecular_benchmark(seed: int = 42) -> dict[str, Any]:
-    """Run full H2 dissociation curve (0.40 A to 2.40 A) across FCI, HF, VQE, and SQD."""
+    """Run full ab-initio STO-3G H2 dissociation curve (0.40 A to 2.40 A)."""
     t0 = time.perf_counter()
     rng = np.random.default_rng(seed)
-    curve = [solve_bond_point(row, rng=rng) for row in H2_COEFFS]
+    curve = [solve_bond_point(r_ang, rng=rng) for r_ang in BOND_LENGTHS_ANGSTROM]
     wall_ms = (time.perf_counter() - t0) * 1000.0
 
     eq = min(curve, key=lambda pt: pt["fci_hartree"])
@@ -131,8 +194,8 @@ def run_molecular_benchmark(seed: int = 42) -> dict[str, Any]:
 
     return {
         "domain": "molecular_sqd",
-        "title": "Molecular Ground-State Chemistry (H2 STO-3G: Exact FCI vs. HF, VQE & SQD)",
-        "molecule": "H2 (STO-3G, 2-Qubit Bravyi-Kitaev Reduction)",
+        "title": "Molecular Ground-State Chemistry (Ab-Initio STO-3G H2: FCI vs. HF, VQE & SQD)",
+        "molecule": "H2 (First-Principles STO-3G Integrals, 2-Qubit Singlet Sector)",
         "chemical_accuracy_mha": CHEMICAL_ACCURACY_MHA,
         "equilibrium_bond_angstrom": eq["bond_length_angstrom"],
         "equilibrium_fci_hartree": eq["fci_hartree"],
@@ -143,10 +206,10 @@ def run_molecular_benchmark(seed: int = 42) -> dict[str, Any]:
         "seed": seed,
         "curve": curve,
         "honest_verdict": (
-            f"CORRELATION_RECOVERED_AT_SMALL_SCALE: Hartree-Fock fails dissociation severely "
+            f"CORRELATION_RECOVERED_AT_SMALL_SCALE: Restricted Hartree-Fock fails dissociation "
             f"(max error {max_hf_err:.1f} mHa vs. 1.6 mHa chemical accuracy), whereas UCCSD-VQE "
             f"(max {max_vqe_err:.3f} mHa) and particle-conserving SQD (max {max_sqd_err:.3f} mHa) "
-            f"recover FCI across the full curve. Note: 2-qubit H2 is trivially exact classically; "
-            f"real research value lies in scaling SQD to >40 active orbitals on HPC+QPU."
+            f"match exact FCI (eq {eq['fci_hartree']:.4f} Ha at {eq['bond_length_angstrom']} A). "
+            f"2-qubit H2 is classically trivial; frontier value lies in scaling SQD to >40 active orbitals."
         ),
     }

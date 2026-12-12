@@ -206,8 +206,13 @@ def scan_source_code(source: str) -> list[dict[str, Any]]:
     seen: set[tuple[int, str]] = set()
 
     # AST pass catches Python imports & calls precisely when source is valid Python.
+    tree: ast.AST | None = None
     try:
         tree = ast.parse(source)
+    except SyntaxError:
+        tree = None
+
+    if tree is not None:
         for node in ast.walk(tree):
             if isinstance(node, ast.Call):
                 call_name = ast.unparse(node.func)
@@ -217,9 +222,6 @@ def scan_source_code(source: str) -> list[dict[str, Any]]:
                         if key not in seen:
                             seen.add(key)
                             findings.append(CryptoFinding(node.lineno, alg, sev, call_name, rec))
-    except SyntaxError:
-        # Non-Python snippets (TS/Go/config) fall through cleanly to line regex rules.
-        pass
 
     for line_no, text in enumerate(source.splitlines(), start=1):
         for pattern, alg, sev, rec in REGEX_RULES:
